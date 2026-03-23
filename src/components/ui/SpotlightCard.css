@@ -1,0 +1,30 @@
+.card-spotlight {
+    overflow: hidden;
+}
+
+.card-spotlight::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            var(--spotlight-color, rgba(255, 255, 255, 0.25)) 0%,
+            transparent 80%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+    /* Ensures the highlight stays behind text if text has higher z-index, but pointer-events: none handles interactions */
+}
+
+.card-spotlight:hover::before {
+    opacity: 1;
+}
+
+/* Ensure content sits above the spotlight pseudo-element */
+.card-spotlight>* {
+    position: relative;
+    z-index: 1;
+}
