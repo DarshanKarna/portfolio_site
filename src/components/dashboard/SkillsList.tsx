@@ -2,52 +2,48 @@
 
 import { motion } from "framer-motion";
 import { Code2, Cpu, LayoutTemplate, Zap } from "lucide-react";
-import ChromaGrid, { ChromaGridItem } from "@/components/ui/ChromaGrid";
+import FluidCardStack, { FluidCardStackItem } from "@/components/ui/FluidCardStack";
 
-const skills: ChromaGridItem[] = [
+const skills: FluidCardStackItem[] = [
   {
+    id: "machine-learning",
     title: "Machine Learning",
-    subtitle: "Neural networks, experimentation, real-world deployment",
+    subtitle: "Neural networks, experimentation, and deployment workflows designed for useful, real-world outcomes.",
     level: "Expert",
     progress: "90%",
     icon: Cpu,
-    bgClass: "bg-cyan-300/12",
-    colorClass: "bg-cyan-300 text-cyan-300",
-    borderColor: "#67e8f9",
-    gradient: "linear-gradient(145deg, rgba(103, 232, 249, 0.18), rgba(15, 23, 42, 0.04))",
+    accent: "from-cyan-300/22 via-cyan-200/8 to-transparent",
+    accentSoft: "#67e8f9",
   },
   {
+    id: "data-analysis",
     title: "Data Analysis",
-    subtitle: "Pandas, statistics, feature engineering, insight storytelling",
+    subtitle: "Pandas, statistical thinking, feature engineering, and insight storytelling that stays readable for teams.",
     level: "Advanced",
     progress: "85%",
     icon: Code2,
-    bgClass: "bg-orange-300/12",
-    colorClass: "bg-orange-300 text-orange-300",
-    borderColor: "#fdba74",
-    gradient: "linear-gradient(180deg, rgba(253, 186, 116, 0.16), rgba(15, 23, 42, 0.04))",
+    accent: "from-orange-300/22 via-amber-200/8 to-transparent",
+    accentSoft: "#fdba74",
   },
   {
+    id: "web-development",
     title: "Web Development",
-    subtitle: "React, Next.js, responsive systems, product interfaces",
+    subtitle: "Modern React and Next.js work with responsive layouts, smooth motion, and product-first implementation.",
     level: "Pro",
     progress: "80%",
     icon: LayoutTemplate,
-    bgClass: "bg-emerald-300/12",
-    colorClass: "bg-emerald-300 text-emerald-300",
-    borderColor: "#6ee7b7",
-    gradient: "linear-gradient(215deg, rgba(110, 231, 183, 0.16), rgba(15, 23, 42, 0.04))",
+    accent: "from-emerald-300/20 via-emerald-200/8 to-transparent",
+    accentSoft: "#6ee7b7",
   },
   {
+    id: "deep-learning",
     title: "Deep Learning",
-    subtitle: "PyTorch, TensorFlow, computer vision workflows",
+    subtitle: "PyTorch, TensorFlow, and computer vision pipelines with strong curiosity around model quality and iteration.",
     level: "Intermediate",
     progress: "75%",
     icon: Zap,
-    bgClass: "bg-sky-300/12",
-    colorClass: "bg-sky-300 text-sky-300",
-    borderColor: "#7dd3fc",
-    gradient: "linear-gradient(135deg, rgba(125, 211, 252, 0.16), rgba(15, 23, 42, 0.04))",
+    accent: "from-sky-300/22 via-blue-200/8 to-transparent",
+    accentSoft: "#7dd3fc",
   },
 ];
 
@@ -104,8 +100,8 @@ export default function SkillsList() {
             className="relative flex h-full"
           >
             <div className="absolute inset-6 rounded-[32px] bg-primary/8 blur-3xl" />
-            <div className="glass mesh-panel flex w-full items-center rounded-[32px] p-5 md:p-6">
-              <ChromaGrid items={skills} radius={420} damping={0.42} fadeOut={0.45} columns={2} rows={2} />
+            <div className="glass mesh-panel flex w-full items-stretch rounded-[32px] p-5 md:p-6">
+              <FluidCardStack items={skills} className="w-full" />
             </div>
           </motion.div>
         </div>

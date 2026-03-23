@@ -1,0 +1,13 @@
+
+> darshanwebiste@0.1.0 dev
+> next dev --webpack
+
+▲ Next.js 16.1.6 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.18.141.99:3000
+
+✓ Starting...
+✓ Ready in 2.3s
+○ Compiling / ...
+ GET / 200 in 5.6s (compile: 5.1s, render: 539ms)
+ GET / 200 in 141ms (compile: 39ms, render: 102ms)
