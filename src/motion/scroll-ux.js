@@ -10,18 +10,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
    - a painted progress strip under the top bar says how far down the
      street you are
    - the street counts its shops as you walk past them */
-export function initScrollUX({ reduceMotion }) {
+export function initScrollUX({ reduceMotion, lenis }) {
   progressStrip();
   streetCounter();
   if (reduceMotion) return;
-  shutters();
+  shutters(lenis);
   heroHandoff();
 }
 
 const PINNED = "(min-width: 900px) and (min-height: 560px)";
 const FLOWING = "(max-width: 899px), (max-height: 559px)";
 
-function shutters() {
+function shutters(lenis) {
   // refreshPriority: pins are measured top to bottom (the street sits between About and Tools)
   const shops = [
     { sel: "#about", ne: "परिचय", en: "About", tone: "green", prio: 4 },
@@ -41,12 +41,13 @@ function shutters() {
     made.push({ ...s, section, shutter });
   }
 
+  const pins = [];
   const mm = gsap.matchMedia();
   // desktop: the shop arrives with its shutter down, locks full-screen, and
   // the shutter rolls up as you keep scrolling, like the street
   mm.add(PINNED, () => {
     for (const { section, shutter, prio } of made) {
-      gsap.fromTo(
+      const tween = gsap.fromTo(
         shutter,
         { yPercent: 0 },
         {
@@ -64,8 +65,11 @@ function shutters() {
           },
         }
       );
+      pins.push(tween.scrollTrigger);
     }
+    return () => pins.splice(0);
   });
+  settle(lenis, pins);
   // phones and short windows: sections are taller than the screen, so the
   // shutter simply rolls up as the section arrives
   mm.add(FLOWING, () => {
@@ -80,6 +84,32 @@ function shutters() {
         }
       );
     }
+  });
+}
+
+/* never leave a shop half open: if scrolling comes to rest while a section
+   is locked with its shutter part-way, finish the roll the way you were
+   going (open when heading down, closed when heading back up) */
+function settle(lenis, pins) {
+  if (!lenis) return;
+  let dir = 1;
+  let t = 0;
+  const check = () => {
+    const y = lenis.scroll;
+    for (const st of pins) {
+      if (y > st.start + 2 && y < st.end - 2) {
+        lenis.scrollTo(dir > 0 ? st.end : st.start, {
+          duration: 0.55,
+          easing: (x) => 1 - Math.pow(1 - x, 3),
+        });
+        return;
+      }
+    }
+  };
+  lenis.on("scroll", ({ direction }) => {
+    if (direction) dir = direction;
+    clearTimeout(t);
+    t = setTimeout(check, 160);
   });
 }
 
