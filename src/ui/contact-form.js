@@ -2,20 +2,22 @@
    inbox. The access key is public by design: it can only send to the address
    it was created for, so it is safe in a VITE_ environment variable. */
 
+import { t, onLangChange } from "./lang.js";
+
 const ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
 const EMAIL = "darshankarna30@gmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const rules = {
-  name: (v) => (v.trim().length < 2 ? "Please tell me your name." : ""),
+  name: (v) => (v.trim().length < 2 ? t("errName") : ""),
   email: (v) =>
     !v.trim()
-      ? "I need an email address to reply to."
+      ? t("errEmailEmpty")
       : !EMAIL_RE.test(v.trim())
-        ? "That email looks incomplete. Check for a typo."
+        ? t("errEmailBad")
         : "",
-  message: (v) => (v.trim().length < 10 ? "Write a little more, at least a sentence." : ""),
+  message: (v) => (v.trim().length < 10 ? t("errMessage") : ""),
 };
 
 export function initContactForm() {
@@ -48,18 +50,18 @@ export function initContactForm() {
   form.addEventListener("input", () => {
     if (form.classList.contains("is-sent")) {
       form.classList.remove("is-sent");
-      swap(btn, label, "Send letter");
+      swap(btn, label, t("send"));
       status.textContent = "";
     }
   });
 
   const showError = (text) => {
     status.classList.add("is-error");
-    status.textContent = `${text} You can also email me at `;
+    status.textContent = text + t("alsoBefore");
     const a = document.createElement("a");
     a.href = `mailto:${EMAIL}`;
     a.textContent = EMAIL;
-    status.append(a, ".");
+    status.append(a, t("alsoAfter"));
   };
 
   form.addEventListener("submit", async (e) => {
@@ -78,13 +80,13 @@ export function initContactForm() {
     if (form.elements.botcheck.checked) return;
 
     if (!ACCESS_KEY) {
-      showError("The form isn't connected yet.");
+      showError(t("notConnected"));
       return;
     }
 
     sending = true;
     btn.setAttribute("aria-disabled", "true");
-    swap(btn, label, "Sending…");
+    swap(btn, label, t("sending"));
 
     const name = form.elements.name.value.trim();
     const payload = {
@@ -111,19 +113,32 @@ export function initContactForm() {
 
       form.reset();
       form.classList.add("is-sent");
-      swap(btn, label, "Sent");
-      status.textContent = "Thank you, your letter is in my inbox. I'll reply to the email you gave.";
+      swap(btn, label, t("sent"));
+      status.textContent = t("thanks");
     } catch (err) {
-      swap(btn, label, "Send letter");
+      swap(btn, label, t("send"));
       showError(
         err.name === "AbortError"
-          ? "That took too long, so your letter may not have gone through."
-          : "Something went wrong and your letter didn't send."
+          ? t("timeout")
+          : t("failed")
       );
     } finally {
       clearTimeout(timer);
       sending = false;
       btn.removeAttribute("aria-disabled");
+    }
+  });
+
+  // switching language: re-word whatever the form is showing right now
+  onLangChange(() => {
+    if (!sending) label.textContent = t(form.classList.contains("is-sent") ? "sent" : "send");
+    form.querySelectorAll(".field-group.is-invalid").forEach((g) => {
+      const input = g.querySelector("input, textarea");
+      if (input && rules[input.name]) validateField(input);
+    });
+    if (!sending) {
+      status.textContent = form.classList.contains("is-sent") ? t("thanks") : "";
+      status.classList.remove("is-error");
     }
   });
 
@@ -133,10 +148,10 @@ export function initContactForm() {
     b.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(b.dataset.copy);
-        swap(b, l, "Copied");
-        setTimeout(() => swap(b, l, "Copy"), 1600);
+        swap(b, l, t("copied"));
+        setTimeout(() => swap(b, l, t("copy")), 1600);
       } catch {
-        swap(b, l, "Press Ctrl+C");
+        swap(b, l, t("pressCopy"));
       }
     });
   });
