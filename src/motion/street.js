@@ -28,6 +28,7 @@ export function initStreet({ reduceMotion }) {
         scrub: 0.6,
         invalidateOnRefresh: true,
         anticipatePin: 1,
+        refreshPriority: 3,
         onRefreshInit: sizeRail,
       },
     });
