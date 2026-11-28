@@ -12,6 +12,7 @@
    Drawn on a tiny canvas, scaled up with crisp pixels. */
 
 import { hangAngle, pushHang } from "./signs.js";
+import { getLang, t, onLangChange } from "../ui/lang.js";
 
 const PAL = {
   k: "#151412", // hair, outline
@@ -128,28 +129,28 @@ const LINES = {
   poke: ["हजुर?", "Yes?"],
 };
 const FACTS = [
-  ["थाहा छ?", "Nepal's flag is the only national flag that isn't a rectangle."],
-  ["नेपाली समय", "Nepal runs on UTC+5:45, one of the few clocks set 45 minutes off the hour."],
-  ["शिरोरेखा", "Devanagari letters hang from a top line called the shirorekha, like these signs from their cable."],
-  ["विक्रम सम्वत्", "Nepal's calendar, Bikram Sambat, runs about 57 years ahead of the Gregorian one."],
-  ["सगरमाथा", "Everest's Nepali name is Sagarmatha, often read as 'forehead of the sky'."],
-  ["ढाका टोपी", "My topi is dhaka cloth. Palpa is famous for weaving it."],
-  ["नेपाली अङ्क", "Nepali has its own digits, ० to ९. The shop counter on the street uses them."],
-  ["काठमाडौं उपत्यका", "The Kathmandu Valley World Heritage Site is made of seven monument zones."],
-  ["धुलिखेल", "Kathmandu University's main campus is in Dhulikhel, about 30 km east of Kathmandu."],
-  ["देवनागरी", "Nepali, Hindi and Marathi are all written in Devanagari."],
-  ["थाहा छ?", "YOLO stands for You Only Look Once: one pass over the image finds every object."],
-  ["थाहा छ?", "LoRA fine-tunes a big model by training small low-rank matrices beside its frozen weights."],
-  ["थाहा छ?", "RAG lets a model look things up before it answers, instead of answering from memory alone."],
-  ["थाहा छ?", "A Sobel filter finds edges by measuring how fast brightness changes across an image."],
-  ["थाहा छ?", "ASCII art swaps each patch of pixels for a character: @ and # for heavy, . and : for light."],
+  ["थाहा छ?", "Nepal's flag is the only national flag that isn't a rectangle.", "नेपालको झन्डा आयत नभएको संसारकै एक मात्र राष्ट्रिय झन्डा हो।"],
+  ["नेपाली समय", "Nepal runs on UTC+5:45, one of the few clocks set 45 minutes off the hour.", "नेपालको समय UTC+५:४५ हो, घण्टाभन्दा ४५ मिनेट फरक मिलाइएका थोरै घडीमध्ये एक।"],
+  ["शिरोरेखा", "Devanagari letters hang from a top line called the shirorekha, like these signs from their cable.", "देवनागरी अक्षर शिरोरेखा भनिने माथिल्लो धर्साबाट झुन्डिन्छन्, यी बोर्ड तारबाट झुन्डिएजस्तै।"],
+  ["विक्रम सम्वत्", "Nepal's calendar, Bikram Sambat, runs about 57 years ahead of the Gregorian one.", "नेपालको विक्रम सम्वत् ग्रेगोरियन पात्रोभन्दा झन्डै ५७ वर्ष अगाडि छ।"],
+  ["सगरमाथा", "Everest's Nepali name is Sagarmatha, often read as 'forehead of the sky'.", "सगरमाथा नामको अर्थ प्रायः 'आकाशको शिर' भनेर बुझिन्छ।"],
+  ["ढाका टोपी", "My topi is dhaka cloth. Palpa is famous for weaving it.", "मेरो टोपी ढाका कपडाको हो। पाल्पा यसको बुनाइका लागि प्रख्यात छ।"],
+  ["नेपाली अङ्क", "Nepali has its own digits, ० to ९. The shop counter on the street uses them.", "नेपालीका आफ्नै अङ्क छन्, ० देखि ९ सम्म। सडकको पसल गन्तीले यिनैलाई चलाउँछ।"],
+  ["काठमाडौं उपत्यका", "The Kathmandu Valley World Heritage Site is made of seven monument zones.", "काठमाडौं उपत्यकाको विश्व सम्पदा क्षेत्र सात स्मारक क्षेत्र मिलेर बनेको छ।"],
+  ["धुलिखेल", "Kathmandu University's main campus is in Dhulikhel, about 30 km east of Kathmandu.", "काठमाडौं विश्वविद्यालयको मुख्य क्याम्पस काठमाडौंदेखि करिब ३० किमी पूर्व धुलिखेलमा छ।"],
+  ["देवनागरी", "Nepali, Hindi and Marathi are all written in Devanagari.", "नेपाली, हिन्दी र मराठी सबै देवनागरीमा लेखिन्छन्।"],
+  ["थाहा छ?", "YOLO stands for You Only Look Once: one pass over the image finds every object.", "YOLO भनेको You Only Look Once: तस्बिरमा एक पटक हेरेरै सबै वस्तु भेटिन्छन्।"],
+  ["थाहा छ?", "LoRA fine-tunes a big model by training small low-rank matrices beside its frozen weights.", "LoRA ले ठूलो मोडेलको मूल तौल नछोई छेउमा साना लो-र्‍याङ्क म्याट्रिक्स तालिम दिएर फाइन-ट्युन गर्छ।"],
+  ["थाहा छ?", "RAG lets a model look things up before it answers, instead of answering from memory alone.", "RAG ले मोडेललाई सम्झनाबाट मात्र होइन, पहिले खोजेर उत्तर दिन दिन्छ।"],
+  ["थाहा छ?", "A Sobel filter finds edges by measuring how fast brightness changes across an image.", "Sobel फिल्टरले तस्बिरभरि चमक कति छिटो बदलिन्छ भनेर नापेर किनारा भेट्छ।"],
+  ["थाहा छ?", "ASCII art swaps each patch of pixels for a character: @ and # for heavy, . and : for light.", "ASCII आर्टले पिक्सेलको हरेक टुक्रालाई एउटा अक्षरले बदल्छ: गाढाका लागि @ र #, हल्काका लागि . र :।"],
 ];
 const SHOP_LINES = [
-  ["दफा AI", "8,870 training examples from 1,073 legal documents went into this one."],
-  ["आसन", "This shop sorts students into eight postures, from hand raising to sleeping."],
-  ["राग", "Four lines of RAG-Lang replace a page of Python."],
-  ["अक्षर चित्र", "This one turns your webcam into ASCII at 60 FPS."],
-  ["क्रिकेट", "A Random Forest guessing Nepal's T20I results lives here."],
+  ["दफा AI", "8,870 training examples from 1,073 legal documents went into this one.", "यसमा १,०७३ कानुनी कागजातका ८,८७० तालिम उदाहरण परेका छन्।"],
+  ["आसन", "This shop sorts students into eight postures, from hand raising to sleeping.", "यो पसलले विद्यार्थीलाई हात उठाउनेदेखि सुत्नेसम्म आठ आसनमा छुट्याउँछ।"],
+  ["राग", "Four lines of RAG-Lang replace a page of Python.", "RAG-Lang का चार लाइनले पाइथनको एक पेज बराबर काम गर्छन्।"],
+  ["अक्षर चित्र", "This one turns your webcam into ASCII at 60 FPS.", "यसले तपाईंको वेबक्यामलाई ६० FPS मा ASCII बनाउँछ।"],
+  ["क्रिकेट", "A Random Forest guessing Nepal's T20I results lives here.", "नेपालको T20I नतिजा अनुमान गर्ने Random Forest यहीँ बस्छ।"],
 ];
 const PERCH_LINES = [
   ["माथिबाट राम्रो देखिन्छ", "Nice view from up here."],
@@ -190,9 +191,10 @@ export function initWalker({ lenis, reduceMotion }) {
   let hidden = localStorage.getItem(KEY) === "1";
   const applyHidden = () => {
     root.hidden = hidden;
-    if (toggle) toggle.textContent = hidden ? "Bring back the walker" : "Hide the walker";
+    if (toggle) toggle.textContent = t(hidden ? "walkerShow" : "walkerHide");
   };
   applyHidden();
+  onLangChange(applyHidden);
   toggle?.addEventListener("click", () => {
     hidden = !hidden;
     localStorage.setItem(KEY, hidden ? "1" : "0");
@@ -314,10 +316,13 @@ export function initWalker({ lenis, reduceMotion }) {
   /* ---------- speech ---------- */
   let sayTimer = 0;
   let saidAt = 0;
-  const say = ([ne, en], fact = false) => {
+  const say = ([ne, enLine, neLine = ""], fact = false) => {
     if (hidden) return;
+    // the Nepali kicker always shows; the line under it follows the switch
+    const en = getLang() === "ne" ? neLine : enLine;
     sayNe.textContent = ne;
     sayEn.textContent = en;
+    sayEn.hidden = !en;
     bubble.classList.toggle("is-fact", fact);
     bubble.classList.add("is-on");
     bubbleW = bubble.offsetWidth;
