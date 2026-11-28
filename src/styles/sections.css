@@ -2078,3 +2078,169 @@
     line-height: 1.38;
   }
 }
+
+/* =========================================================
+   TOOLS: the rate list, hung up and cross-referenced to the shops
+   ========================================================= */
+/* the board hangs from a nail on two wires, like every sign on the street */
+.ratelist {
+  position: relative;
+  overflow: visible;
+  margin-top: 3.25rem;
+}
+.ratelist::before,
+.ratelist::after {
+  content: "";
+  position: absolute;
+  top: -3.25rem;
+  width: 2px;
+  /* long enough to reach the board at 58deg: 3.25rem / cos(58deg) */
+  height: 6.15rem;
+  background: var(--ink);
+  pointer-events: none;
+}
+.ratelist::before {
+  left: 50%;
+  transform-origin: top;
+  transform: rotate(58deg);
+}
+.ratelist::after {
+  right: 50%;
+  transform-origin: top;
+  transform: rotate(-58deg);
+}
+.rates .ratelist__head {
+  position: relative;
+}
+/* the nail */
+.rates .ratelist__head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  /* sits where the wires meet, above the board (the head starts 11px in) */
+  top: calc(-3.25rem - 11px - 6px);
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--yellow-deep);
+}
+
+/* group headings carry a painted emblem, like the shop signs */
+.ratelist__group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ratelist__icon {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  filter: drop-shadow(2px 2px 0 rgb(21 20 18 / 0.85));
+}
+.ratelist__icon .a { fill: var(--red); }
+.ratelist__icon .b { fill: var(--yellow); }
+
+/* rows: the item, a painted leader, then the shops that use it */
+.ratelist__group li {
+  padding: 0.5rem 0;
+  font-size: 1.02rem;
+}
+.ratelist__group li em {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  color: inherit;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0.2rem 0.5rem 0.1rem;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--f-lat);
+  font-weight: 800;
+  font-size: 0.92rem;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip [lang="ne"] {
+  font-family: var(--f-dev);
+  font-weight: 400;
+  font-size: 1.05em;
+  text-transform: none;
+  margin-right: 0.2em;
+}
+button.chip {
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms ease;
+}
+button.chip:active {
+  transform: scale(0.96);
+}
+.chip--red { background: var(--red); color: var(--tin); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px var(--yellow); }
+.chip--blue { background: var(--blue); color: var(--tin); box-shadow: inset 0 0 0 2px var(--blue), inset 0 0 0 3px var(--tin); }
+.chip--yellow { background: var(--yellow); color: var(--ink); box-shadow: inset 0 0 0 2px var(--yellow), inset 0 0 0 3px var(--ink); }
+.chip--ink { background: var(--ink); color: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--tin); }
+.chip--green { background: var(--green); color: var(--tin); box-shadow: inset 0 0 0 2px var(--green), inset 0 0 0 3px var(--yellow); }
+.chip--plain { color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--tin-shade); }
+@media (hover: hover) and (pointer: fine) {
+  button.chip:hover {
+    transform: translateY(-2px);
+  }
+  .chip--red:hover { background: var(--red-deep); box-shadow: inset 0 0 0 2px var(--red-deep), inset 0 0 0 3px var(--yellow); }
+  .chip--blue:hover { background: var(--blue-deep); box-shadow: inset 0 0 0 2px var(--blue-deep), inset 0 0 0 3px var(--tin); }
+  .chip--green:hover { background: var(--green-deep); box-shadow: inset 0 0 0 2px var(--green-deep), inset 0 0 0 3px var(--yellow); }
+  .chip--yellow:hover { background: var(--yellow-deep); }
+  .chip--ink:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--yellow); }
+}
+
+/* the painted strip along the bottom of the board */
+.ratelist__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin: clamp(1.25rem, 3vh, 2rem) clamp(1.25rem, 4vw, 3rem) 0;
+  padding-top: 0.85rem;
+  border-top: 3px solid var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.ratelist__foot [lang="ne"] {
+  font-size: 1.2rem;
+  color: var(--red-deep);
+}
+
+@media (max-width: 960px) {
+  .ratelist::before { transform: rotate(40deg); }
+  .ratelist::after { transform: rotate(-40deg); }
+  .ratelist::before,
+  .ratelist::after { height: 4.25rem; }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .ratelist__group li {
+    padding: clamp(0.3rem, 1vh, 0.55rem) 0;
+  }
+}
+/* tall desktop screens: the board takes more of its screen instead of floating */
+@media (min-width: 900px) and (min-height: 820px) {
+  .ratelist__group li {
+    padding: clamp(0.55rem, 1.4vh, 0.8rem) 0;
+    font-size: 1.08rem;
+  }
+  .ratelist__cols {
+    padding-top: clamp(1.75rem, 3.5vh, 2.75rem);
+  }
+  .chip {
+    min-height: 28px;
+    font-size: 0.98rem;
+  }
+}
