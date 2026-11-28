@@ -233,8 +233,13 @@ export function initWalker({ lenis, reduceMotion }) {
     const t = (deg * Math.PI) / 180;
     const cos = Math.cos(t);
     const sin = Math.sin(t);
-    const h = s.el.offsetHeight;
-    const w = s.el.offsetWidth;
+    // the board's own width and height, recovered from its rotated on-screen
+    // box (works under zoom, where offset sizes are in unzoomed pixels)
+    const c = Math.abs(cos);
+    const sn = Math.abs(sin);
+    const k = c * c - sn * sn;
+    const h = (r.height * c - r.width * sn) / k;
+    const w = (r.width * c - r.height * sn) / k;
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
     return { x: cx + (h / 2) * sin, y: cy - (h / 2) * cos, cos, sin, half: w / 2, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
