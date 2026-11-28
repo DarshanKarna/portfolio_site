@@ -289,6 +289,9 @@ Painted plates: confident, uppercase, keylined.
 ### Hanging Tags
 Interest tags hung on wires from an ink cable at uneven drops, each a small keylined sign (Devanagari over uppercase Latin) with a nail at the top and a hang shadow. They swing on springs. Below 600px they regroup into a two-column grid, each on its own wire.
 
+### Record Board (About)
+A small tin board hung from a nail on two wires beside the About text, with a red header strip (विवरण, On record) and dotted-leader rows: Devanagari label in red-deep over (or, on short screens, beside) a blue Big Shoulders label, and a Hind 500 value. Rows: Now, Before, Home. It swings on the shared spring and the walker can stand on it. Under it, "What I lean towards" lists short leanings with painted yellow dash bullets.
+
 ### Shop Signs (signature)
 Each project is a shop: a hanging sign in one enamel paint with a wide keyline, two wires, Devanagari name over Latin name, and a painted SVG picture of its trade to the right. Four sizes (xl, l, m, s) follow billing. Below the sign sits the shopfront: a short description, a stack line in soft ink, a "Read the case" button and a repository link.
 
