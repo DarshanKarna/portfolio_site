@@ -291,6 +291,9 @@ Painted plates: confident, uppercase, keylined.
 ### Hanging Tags
 Interest tags hung on wires from an ink cable at uneven drops, each a small keylined sign (Devanagari over uppercase Latin) with a nail at the top and a hang shadow. They swing on springs. Below 600px they regroup into a two-column grid, each on its own wire.
 
+### Rate List (Tools)
+A tea-shop rate board hung from a nail on two ink wires, like the other signs. Red head strip (रेट लिस्ट / Tools I work with); three columns, each heading led by a small flat-paint emblem in red and yellow with a hard ink offset (speech bubble for language models, eye for vision, stacked blocks for building). Each row ends in a dotted leader and the shops that use the tool, as painted chips in that project's own colour: दफा AI red, Posture blue, RAG-Lang yellow, ASCII ink, Cricket green. Chips are buttons that open the case study. Non-project notes ("everywhere", "Data Mining") are plain tin chips with a grey keyline. A bottom strip reads मूल्य परिवर्तन हुन सक्छ / "Prices may change".
+
 ### Record Board (About)
 A small tin board hung from a nail on two wires beside the About text, with a red header strip (विवरण, On record) and dotted-leader rows: Devanagari label in red-deep over (or, on short screens, beside) a blue Big Shoulders label, and a Hind 500 value. Rows: Now, Before, Home. It swings on the shared spring and the walker can stand on it. Under it, "What I lean towards" lists short leanings with painted yellow dash bullets.
 
