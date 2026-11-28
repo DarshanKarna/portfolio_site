@@ -5,13 +5,46 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/ascii", "destination": "/ascii/", "permanent": false },
-    { "source": "/cricket", "destination": "/cricket/", "permanent": false },
-    { "source": "/dafa", "destination": "/dafa/", "permanent": false }
+    {
+      "source": "/ascii",
+      "destination": "/ascii/",
+      "permanent": false
+    },
+    {
+      "source": "/cricket",
+      "destination": "/cricket/",
+      "permanent": false
+    },
+    {
+      "source": "/dafa",
+      "destination": "/dafa/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/ascii/:path*", "destination": "https://ascii-darshan.vercel.app/ascii/:path*" },
-    { "source": "/cricket/:path*", "destination": "https://nepal-cricket.vercel.app/cricket/:path*" },
-    { "source": "/dafa/:path*", "destination": "https://dafa-ai.vercel.app/dafa/:path*" }
+    {
+      "source": "/ascii/",
+      "destination": "https://ascii-darshan.vercel.app/ascii/index.html"
+    },
+    {
+      "source": "/ascii/:path+",
+      "destination": "https://ascii-darshan.vercel.app/ascii/:path+"
+    },
+    {
+      "source": "/cricket/",
+      "destination": "https://nepal-cricket.vercel.app/cricket/index.html"
+    },
+    {
+      "source": "/cricket/:path+",
+      "destination": "https://nepal-cricket.vercel.app/cricket/:path+"
+    },
+    {
+      "source": "/dafa/",
+      "destination": "https://dafa-ai.vercel.app/dafa/index.html"
+    },
+    {
+      "source": "/dafa/:path+",
+      "destination": "https://dafa-ai.vercel.app/dafa/:path+"
+    }
   ]
 }
