@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Darshan Karna — fourth-semester Kathmandu University student building thoughtful systems and experiments." />
+    <title>Darshan Karna — Field Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      THESIS: A portfolio as an active signal desk, refusing the soft-card personal-brand template.
+      OWN-WORLD: Ink-black field, acid chartreuse signal, muted violet calibration marks, condensed Archivo display and technical mono data.
+      STORY: Visitors meet Darshan's present study context, then inspect evidence of how he experiments with data, retrieval, and interactive systems.
+      FIRST VIEWPORT: Oversized name occupies a gridded left field; a live orbital signal and current reading stack on the right; direct GitHub action anchors the lower edge.
+      FORM: Signal-desk project index, direction seed c839edf7.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+    <a class="skip-link" href="#work">Skip to selected work</a>
+    <div class="page-noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Darshan Karna home">DK<span>°</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#now">Now</a>
+        <a href="https://github.com/DarshanKarna" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+      <button class="sound-toggle" type="button" aria-pressed="false">Motion: on</button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <p class="location-line"><span class="status-dot"></span>Kathmandu, Nepal · 27.7172° N</p>
+          <h1 id="hero-title">DARSHAN<br /><em>KARNA</em></h1>
+          <p class="hero-intro">A fourth-semester student at Kathmandu University, following the thread between machine intelligence, data, and curious interfaces.</p>
+        </div>
+        <div class="signal-console reveal" aria-label="Live portfolio signal">
+          <div class="console-topline"><span>FIELD SIGNAL / 01</span><span id="time">--:--:--</span></div>
+          <canvas id="signal-canvas" width="460" height="310" aria-hidden="true"></canvas>
+          <div class="console-readout">
+            <span>LOCAL TIME</span><strong id="time-zone">Nepal Time</strong>
+            <span>PUBLIC REPOS</span><strong id="repo-count">10</strong>
+          </div>
+        </div>
+        <div class="hero-footer reveal">
+          <p>Currently studying systems by building them.</p>
+          <a class="primary-link" href="#work">Inspect selected work <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="manifesto" id="now" aria-labelledby="manifesto-title">
+        <p class="section-mark">A short introduction</p>
+        <div class="manifesto-copy reveal">
+          <h2 id="manifesto-title">Learning in public,<br />with an appetite for difficult <span>problems.</span></h2>
+          <p>I’m Darshan Karna. My practice moves between retrieval systems, data analysis, predictive models, and experiments that make computation visible. This site is a working index—not a greatest-hits shelf.</p>
+        </div>
+        <div class="study-stamp reveal">
+          <span>KU / 2026</span>
+          <strong>04</strong>
+          <span>SEMESTER</span>
+        </div>
+      </section>
+
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="section-mark">Selected public work</p>
+          <h2 id="work-title">Things I’ve put<br />into the world.</h2>
+          <p class="section-aside">Each project links directly to its source. The details are deliberately short—open the repository to inspect the work.</p>
+        </div>
+        <div class="project-list">
+          <article class="project reveal" data-accent="lime">
+            <div class="project-index">01</div>
+            <div class="project-body">
+              <p class="project-type">Python · Retrieval systems</p>
+              <h3>Agentic RAG with self-correction &amp; citation highlighting</h3>
+              <p>An agentic retrieval-augmented generation experiment focused on self-correction and citation visibility.</p>
+            </div>
+            <a href="https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING" target="_blank" rel="noreferrer" aria-label="Open Agentic RAG with self-correction and citation highlighting on GitHub">View source <span>↗</span></a>
+          </article>
+          <article class="project reveal" data-accent="violet">
+            <div class="project-index">02</div>
+            <div class="project-body">
+              <p class="project-type">Python · Language design</p>
+              <h3>RAG-Lang</h3>
+              <p>A declarative domain-specific language for abstracting and orchestrating retrieval-augmented generation workflows.</p>
+            </div>
+            <a href="https://github.com/DarshanKarna/RAG-Lang" target="_blank" rel="noreferrer" aria-label="Open RAG-Lang on GitHub">View source <span>↗</span></a>
+          </article>
+          <article class="project reveal" data-accent="orange">
+            <div class="project-index">03</div>
+            <div class="project-body">
+              <p class="project-type">TypeScript · Computer vision</p>
+              <h3>ASCII / Darshan Yourself</h3>
+              <p>A live webcam experiment that turns visual input into ASCII art and Sobel edges with Gemini-assisted tactical analysis.</p>
+            </div>
+            <a href="https://github.com/DarshanKarna/Ascii_Darshan_yourself" target="_blank" rel="noreferrer" aria-label="Open ASCII Darshan Yourself on GitHub">View source <span>↗</span></a>
+          </article>
+          <article class="project reveal" data-accent="blue">
+            <div class="project-index">04</div>
+            <div class="project-body">
+              <p class="project-type">TypeScript · Forecasting</p>
+              <h3>Nepal Cricket Predictor</h3>
+              <p>A match analytics dashboard using a Random Forest model and FastAPI to forecast Nepal’s international cricket outcomes.</p>
+            </div>
+            <a href="https://github.com/DarshanKarna/nepal-cricket-predictor" target="_blank" rel="noreferrer" aria-label="Open Nepal Cricket Predictor on GitHub">View source <span>↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="process-section" aria-labelledby="process-title">
+        <div class="process-header reveal">
+          <p class="section-mark">Working method</p>
+          <h2 id="process-title">Observe. Model.<br />Make it legible.</h2>
+        </div>
+        <div class="process-track reveal" aria-label="Darshan's process">
+          <div><span>01</span><strong>Find the signal</strong><p>Start with the underlying question, not the fashionable tool.</p></div>
+          <div><span>02</span><strong>Build the system</strong><p>Turn a rough hunch into something that can be inspected and tested.</p></div>
+          <div><span>03</span><strong>Show the work</strong><p>Make results understandable enough to invite a useful next question.</p></div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <p class="section-mark">Open channel</p>
+        <h2 id="closing-title">More experiments<br />live on <a href="https://github.com/DarshanKarna" target="_blank" rel="noreferrer">GitHub ↗</a></h2>
+        <p>Follow the thread, inspect the commits, or start a conversation from the work itself.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Darshan Karna</span>
+      <span>Built as a living field note.</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
