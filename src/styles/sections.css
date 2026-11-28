@@ -1847,3 +1847,234 @@
     height: clamp(4.5rem, 13vh, 9rem);
   }
 }
+
+/* =========================================================
+   ABOUT: lead, leanings and the record board
+   ========================================================= */
+.about__copy .about__lead {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  line-height: 1.45;
+  max-width: 36ch;
+}
+.about__sub {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  font-weight: 400;
+}
+.about__sub [lang="ne"] {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--yellow);
+  text-shadow: 0.04em 0.05em 0 var(--ink);
+}
+.about__sub > span:last-child {
+  font-family: var(--f-lat);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.leanings {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 58ch;
+}
+.leanings li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.6rem;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+  line-height: 1.45;
+}
+/* a short painted dash, like a sign painter's bullet */
+.leanings li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 0.9rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--yellow);
+}
+
+/* the record board hangs from a nail on two wires */
+.ledger {
+  --pivot: -2.75rem;
+  position: relative;
+  align-self: start;
+  margin-top: 2.75rem;
+  padding: 9px 9px clamp(0.75rem, 2vh, 1.25rem);
+  background: var(--tin);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 7px var(--tin), inset 0 0 0 9px var(--red), var(--hang-shadow);
+  transform-origin: 50% var(--pivot);
+}
+.ledger::before,
+.ledger::after {
+  content: "";
+  position: absolute;
+  top: -2.75rem;
+  width: 2px;
+  height: 3.1rem;
+  background: var(--ink);
+}
+.ledger::before {
+  left: 50%;
+  transform-origin: top;
+  transform: rotate(38deg);
+}
+.ledger::after {
+  right: 50%;
+  transform-origin: top;
+  transform: rotate(-38deg);
+}
+.ledger__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.55rem 1.1rem 0.4rem;
+  background: var(--red);
+  color: var(--tin);
+  font-weight: 400;
+  border-radius: 4px 4px 0 0;
+}
+.ledger__head [lang="ne"] {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--yellow);
+  text-shadow: 0.04em 0.05em 0 var(--ink);
+}
+.ledger__head > span:last-child {
+  font-family: var(--f-lat);
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.ledger__rows {
+  margin: 0;
+  padding: 0 1.1rem;
+}
+.ledger__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: clamp(0.5rem, 1.4vh, 0.8rem) 0;
+  border-top: 2px dotted var(--ink-soft);
+}
+.ledger__row:first-child {
+  border-top: 0;
+}
+.ledger__row dt {
+  display: flex;
+  flex-direction: column;
+}
+.ledger__row dt [lang="ne"] {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--red-deep);
+}
+.ledger__row dt > span:last-child {
+  font-family: var(--f-lat);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--blue);
+  line-height: 1;
+}
+.ledger__row dd {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .about__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .about__inner .wire {
+    grid-column: 1 / -1;
+  }
+  .ledger {
+    margin-top: clamp(3rem, 12vh, 8rem);
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .about__copy .about__lead {
+    font-size: clamp(1.1rem, min(1rem + 0.8vw, 3vh), 1.6rem);
+  }
+  .leanings li {
+    padding-block: clamp(0.1rem, 0.5vh, 0.3rem);
+  }
+}
+/* the record board and the leanings share the right-hand column */
+.about__side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.about__side .ledger {
+  align-self: stretch;
+}
+@media (min-width: 900px) {
+  .ledger {
+    margin-top: 2.75rem;
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .about__copy .about__lead {
+    font-size: clamp(1.1rem, min(0.9rem + 0.7vw, 2.9vh), 1.45rem);
+  }
+  .tag__lat {
+    font-size: clamp(1.4rem, min(3vw, 4.6vh), 2.75rem);
+  }
+  .tag__dev {
+    font-size: clamp(1.1rem, min(2.2vw, 3.2vh), 2rem);
+  }
+  .tag {
+    padding: clamp(0.5rem, 1.3vh, 0.85rem) 1.2rem clamp(0.45rem, 1.1vh, 0.7rem);
+  }
+}
+/* shorter laptop screens: a more compact record board so About stays one screen */
+@media (min-width: 900px) and (min-height: 560px) and (max-height: 860px) {
+  .ledger {
+    --pivot: -2.25rem;
+    margin-top: 2.25rem;
+  }
+  .ledger::before,
+  .ledger::after {
+    top: -2.25rem;
+    height: 2.55rem;
+  }
+  .ledger__head {
+    padding-block: 0.35rem 0.25rem;
+  }
+  .ledger__row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    padding-block: 0.45rem;
+  }
+  .ledger__row dt {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .about__sub {
+    margin-top: 0.75rem;
+  }
+  .leanings {
+    margin-top: 0.3rem;
+  }
+  .leanings li {
+    padding-block: 0.1rem;
+    line-height: 1.38;
+  }
+}
