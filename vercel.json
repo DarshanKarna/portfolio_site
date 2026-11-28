@@ -3,5 +3,15 @@
   "framework": "vite",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/ascii", "destination": "/ascii/", "permanent": false },
+    { "source": "/cricket", "destination": "/cricket/", "permanent": false },
+    { "source": "/dafa", "destination": "/dafa/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/ascii/:path*", "destination": "https://ascii-darshan.vercel.app/ascii/:path*" },
+    { "source": "/cricket/:path*", "destination": "https://nepal-cricket.vercel.app/cricket/:path*" },
+    { "source": "/dafa/:path*", "destination": "https://dafa-ai.vercel.app/dafa/:path*" }
+  ]
 }
