@@ -60,7 +60,7 @@ initSigns({ lenis, reduceMotion });
 initStreet({ reduceMotion });
 initCases({ lenis });
 initContactForm();
-initScrollUX({ reduceMotion });
+initScrollUX({ reduceMotion, lenis });
 initDepth({ reduceMotion });
 initWalker({ lenis, reduceMotion });
 
