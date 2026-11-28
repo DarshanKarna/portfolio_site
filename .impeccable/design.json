@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T09:40:00Z",
+  "title": "Design System: Darshan Karna",
+  "extensions": {
+    "colorMeta": {
+      "signal-red": { "role": "primary", "displayName": "Signal Red", "canonical": "#c2241a", "note": "Darkened from contract #D42A1F. Tin on red 4.90:1 (was 4.20); yellow on red 3.25:1 (was 2.79), large lettering only.", "tonalRamp": ["#3a0b08", "#6b140e", "#9b1d15", "#c2241a", "#d15b53", "#e1928d", "#eec2bf", "#f9e9e8"] },
+      "signal-red-deep": { "role": "primary", "displayName": "Signal Red Deep", "canonical": "#9a1a12", "tonalRamp": ["#2e0805", "#550e0a", "#7b150e", "#9a1a12", "#b3534d", "#cd8d89", "#e3bfbd", "#f5e8e7"] },
+      "ultramarine": { "role": "secondary", "displayName": "Ultramarine", "canonical": "#1e3a9e", "tonalRamp": ["#09112f", "#112057", "#182e7e", "#1e3a9e", "#566bb6", "#8f9dcf", "#c0c8e4", "#e9ebf5"] },
+      "ultramarine-deep": { "role": "secondary", "displayName": "Ultramarine Deep", "canonical": "#152a75", "tonalRamp": ["#060d23", "#0c1740", "#11225e", "#152a75", "#505f98", "#8a95ba", "#bdc3d8", "#e8eaf1"] },
+      "chrome-yellow": { "role": "tertiary", "displayName": "Chrome Yellow", "canonical": "#f3b70e", "tonalRamp": ["#493704", "#866508", "#c2920b", "#f3b70e", "#f6c94a", "#f9db87", "#fcebbc", "#fef8e7"] },
+      "leaf-green": { "role": "tertiary", "displayName": "Leaf Green", "canonical": "#20702f", "note": "Darkened from contract #2E8540. Tin on green 5.10:1 (was 3.84); yellow on green 3.39:1, large lettering only.", "tonalRamp": ["#0a220e", "#123e1a", "#1a5a26", "#20702f", "#589463", "#90b897", "#c1d7c5", "#e9f1ea"] },
+      "leaf-green-deep": { "role": "tertiary", "displayName": "Leaf Green Deep", "canonical": "#175322", "tonalRamp": ["#07190a", "#0d2e13", "#12421b", "#175322", "#517e59", "#8ba991", "#becfc1", "#e8eee9"] },
+      "tin-white": { "role": "neutral", "displayName": "Tin White", "canonical": "#eceae3", "tonalRamp": ["#474644", "#82817d", "#bdbbb6", "#eceae3", "#f1efea", "#f6f5f1", "#faf9f7", "#fdfdfc"] },
+      "sign-ink": { "role": "neutral", "displayName": "Sign Ink", "canonical": "#151412", "tonalRamp": ["#060605", "#0c0b0a", "#11100e", "#151412", "#504f4d", "#8a8a89", "#bdbdbd", "#e8e8e7"] },
+      "sign-ink-soft": { "role": "neutral", "displayName": "Sign Ink Soft", "canonical": "#3a3833", "tonalRamp": ["#11110f", "#201f1c", "#2e2d29", "#3a3833", "#6b6a66", "#9d9c99", "#c8c7c6", "#ebebeb"] }
+    },
+    "typographyMeta": {
+      "display-devanagari": { "displayName": "Display, Devanagari", "purpose": "Hero board name only (दर्शन कर्ण). Above the 6rem cap under the size-is-billing raise. Takes the painted lettering shadow." },
+      "display-latin": { "displayName": "Display, Latin", "purpose": "Hero board Latin name (DARSHAN KARNA), uppercase chrome yellow, beneath the Devanagari at equal weight." },
+      "headline-devanagari": { "displayName": "Headline, Devanagari", "purpose": "Section sign titles, rate-list header, dialog titles; always above the Latin." },
+      "headline-latin": { "displayName": "Headline, Latin", "purpose": "Uppercase Latin half of every sign title." },
+      "title": { "displayName": "Plate lettering", "purpose": "Buttons and nav plates, uppercase." },
+      "body": { "displayName": "Body", "purpose": "Reading text, 42 to 62ch." },
+      "label": { "displayName": "Label", "purpose": "Form labels, contact keys, case fact terms; uppercase." },
+      "small": { "displayName": "Small", "purpose": "Stack lines, errors, rate-list notes." }
+    },
+    "shadows": [
+      { "name": "painted-lettering", "value": "text-shadow: 0.04em 0.05em 0 #151412", "purpose": "Offset zero-blur painted shadow on display and headline lettering; red on the ink sign. Lettering only." },
+      { "name": "painted-emblem", "value": "filter: drop-shadow(3px 3px 0 rgb(21 20 18 / 0.85))", "purpose": "Painted SVG trade pictures on shop signs; red on the ink sign. Emblems only." },
+      { "name": "hang-shadow", "value": "0 22px 34px -18px rgb(21 20 18 / 0.55), 0 4px 8px -4px rgb(21 20 18 / 0.3)", "purpose": "Every sign, tag, board and portrait frame: it hangs a little off the wall. Boxes, cards, buttons and panels use this, never the painted shadow." },
+      { "name": "dialog-lift", "value": "0 40px 80px -30px rgb(0 0 0 / 0.6)", "purpose": "Case-study dialogs held off the street over a 62% ink backdrop." },
+      { "name": "keyline", "value": "inset 0 0 0 Npx <board>, inset 0 0 0 (N+2..3)px <paint>", "purpose": "Painted outline inside a board edge; 2px on buttons and plates, 3 to 8px on signs, three rings on the hero board." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "State transitions, presses (160ms), nav rail and dialog entrance (220 to 260ms)." },
+      { "name": "hanging-spring", "value": "stiffness 55, damping 3.6 (ratio about 0.24), max 9deg, mass 0.85 to 1.14", "purpose": "Hanging signs and tags; pushed by scroll-velocity changes, pointer, tap and keyboard focus. Transform only, on-screen only." },
+      { "name": "paint-in", "value": "clip-path brush left to right, 1.05s then 0.85s, power3.inOut; strip 0.7s; portrait elastic.out(1, 0.3) 1.8s", "purpose": "Hero sign paints itself on load." },
+      { "name": "street-scrub", "value": "GSAP ScrollTrigger pin, scrub 0.6, ease none", "purpose": "Desktop street travels sideways with its overhead cables." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "No paint-in, no springs, no pinned street; signs stack." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "400px" },
+      { "name": "form", "value": "560px" },
+      { "name": "tags", "value": "600px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "nav", "value": "820px" },
+      { "name": "street", "value": "900px" },
+      { "name": "ratelist", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Red Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "Painted plate in signal red with a yellow keyline; primary action (Send letter, featured case).",
+      "html": "<button class=\"ds-btn ds-btn-red\">Send letter</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.55rem 1.3rem 0.45rem; border: 0; border-radius: 6px; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease; } .ds-btn-red { background: #c2241a; color: #eceae3; box-shadow: inset 0 0 0 2px #c2241a, inset 0 0 0 4px #f3b70e; } .ds-btn-red:hover { background: #9a1a12; box-shadow: inset 0 0 0 2px #9a1a12, inset 0 0 0 4px #f3b70e; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid #f3b70e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Yellow Button",
+      "kind": "button",
+      "refersTo": "button-yellow",
+      "description": "Chrome-yellow plate with ink lettering and ink keyline; hero 'See the work'.",
+      "html": "<button class=\"ds-btn-y\">See the work</button>",
+      "css": ".ds-btn-y { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1.3rem 0.45rem; border: 0; border-radius: 6px; background: #f3b70e; color: #151412; box-shadow: inset 0 0 0 2px #f3b70e, inset 0 0 0 4px #151412; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-y:hover { background: #ffc61f; } .ds-btn-y:active { transform: scale(0.97); } .ds-btn-y:focus-visible { outline: 3px solid #151412; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tin Button",
+      "kind": "button",
+      "refersTo": "button-tin",
+      "description": "Tin plate with ink lettering and a red keyline; secondary action on colour fields.",
+      "html": "<button class=\"ds-btn-tin\">Write to me</button>",
+      "css": ".ds-btn-tin { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1.3rem 0.45rem; border: 0; border-radius: 6px; background: #eceae3; color: #151412; box-shadow: inset 0 0 0 2px #eceae3, inset 0 0 0 4px #c2241a; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-tin:hover { background: #fff; } .ds-btn-tin:active { transform: scale(0.97); } .ds-btn-tin:focus-visible { outline: 3px solid #f3b70e; outline-offset: 3px; }"
+    },
+    {
+      "name": "House-number Nav Plates",
+      "kind": "nav",
+      "refersTo": "plate",
+      "description": "Ultramarine enamel ovals with Devanagari numbers; yellow primary plate; tin current plate.",
+      "html": "<nav class=\"ds-plates\"><a class=\"ds-plate ds-plate-here\" href=\"#\"><span class=\"ds-no\">०१</span>About</a><a class=\"ds-plate\" href=\"#\"><span class=\"ds-no\">०२</span>Work</a><a class=\"ds-plate ds-plate-primary\" href=\"#\"><span class=\"ds-no\">०४</span>Write to me</a></nav>",
+      "css": ".ds-plates { display: flex; gap: 0.5rem; padding: 0.75rem; background: #c2241a; } .ds-plate { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.3rem 0.85rem 0.2rem; background: #1e3a9e; color: #eceae3; border-radius: 999px; box-shadow: inset 0 0 0 2px #1e3a9e, inset 0 0 0 3.5px #eceae3; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease; } .ds-no { font-family: 'Rozha One', 'Hind', serif; color: #f3b70e; line-height: 1; } .ds-plate:hover { background: #152a75; } .ds-plate:active { transform: scale(0.97); } .ds-plate:focus-visible { outline: 3px solid #f3b70e; outline-offset: 3px; } .ds-plate-primary { background: #f3b70e; color: #151412; box-shadow: inset 0 0 0 2px #f3b70e, inset 0 0 0 3.5px #151412; } .ds-plate-primary:hover { background: #ffc61f; } .ds-plate-primary .ds-no, .ds-plate-here .ds-no { color: #c2241a; } .ds-plate-here { background: #eceae3; color: #1e3a9e; box-shadow: inset 0 0 0 2px #eceae3, inset 0 0 0 3.5px #1e3a9e; } @media (max-width: 820px) { .ds-plate { flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 3.25rem; padding: 0.35rem 0.5rem 0.3rem; border-radius: 6px; font-size: 0.82rem; line-height: 1; } }"
+    },
+    {
+      "name": "Hanging Tag",
+      "kind": "chip",
+      "refersTo": "hanging-tag",
+      "description": "Interest tag hung on a wire from a nail; keylined, hang shadow. Small Devanagari on red is tin, never yellow.",
+      "html": "<div class=\"ds-tagwrap\"><div class=\"ds-tag ds-tag-red\"><span class=\"ds-tag-dev\" lang=\"ne\">प्राकृतिक भाषा</span><span class=\"ds-tag-lat\">NLP</span></div></div>",
+      "css": ".ds-tagwrap { padding: 3rem 1.5rem 1.5rem; background: #20702f; } .ds-tag { position: relative; display: inline-flex; flex-direction: column; padding: 0.85rem 1.2rem 0.7rem; border-radius: 6px; } .ds-tag::before { content: ''; position: absolute; left: 50%; top: -2.5rem; width: 2px; height: 2.5rem; margin-left: -1px; background: #151412; } .ds-tag-red { background: #c2241a; color: #eceae3; box-shadow: inset 0 0 0 3px #c2241a, inset 0 0 0 5px #f3b70e, 0 22px 34px -18px rgb(21 20 18 / 0.55), 0 4px 8px -4px rgb(21 20 18 / 0.3); } .ds-tag-dev { font-family: 'Rozha One', 'Hind', serif; font-size: 1.3rem; line-height: 1.35; color: #eceae3; } .ds-tag-lat { font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 2rem; line-height: 0.95; text-transform: uppercase; }"
+    },
+    {
+      "name": "Shop Sign",
+      "kind": "card",
+      "refersTo": "shop-sign-red",
+      "description": "A project's hanging enamel sign: two wires, wide keyline, Devanagari over Latin, painted trade emblem with the painted shadow; the board itself takes the hang shadow.",
+      "html": "<div class=\"ds-street\"><div class=\"ds-sign\"><span class=\"ds-sign-dev\" lang=\"ne\">दफा AI</span><span class=\"ds-sign-lat\">Nepali Legal RAG</span><svg class=\"ds-trade\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect fill=\"#f3b70e\" x=\"47\" y=\"18\" width=\"6\" height=\"64\" rx=\"2\"/><rect fill=\"#f3b70e\" x=\"28\" y=\"80\" width=\"44\" height=\"8\" rx=\"3\"/><rect fill=\"#f3b70e\" x=\"14\" y=\"22\" width=\"72\" height=\"5\" rx=\"2\"/><circle fill=\"#eceae3\" cx=\"50\" cy=\"16\" r=\"6\"/><path fill=\"none\" stroke=\"#eceae3\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M20 27 11 54M20 27l9 27M80 27l-9 27M80 27l9 27\"/><path fill=\"#eceae3\" d=\"M6 54h28a14 9 0 0 1-28 0zM66 54h28a14 9 0 0 1-28 0z\"/></svg></div></div>",
+      "css": ".ds-street { padding: 3.5rem 2rem 2rem; background: #eceae3; border-top: 7px solid #151412; } .ds-sign { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-content: center; min-height: 12rem; padding: 2rem; border-radius: 6px; background: #c2241a; color: #eceae3; box-shadow: inset 0 0 0 5px #c2241a, inset 0 0 0 8px #f3b70e, 0 22px 34px -18px rgb(21 20 18 / 0.55), 0 4px 8px -4px rgb(21 20 18 / 0.3); transform-origin: 50% -3rem; transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-sign::before, .ds-sign::after { content: ''; position: absolute; top: -3rem; height: 3rem; width: 2px; background: #151412; } .ds-sign::before { left: 14%; } .ds-sign::after { right: 14%; } .ds-sign:hover { transform: rotate(-2deg); } .ds-sign-dev { grid-column: 1; font-family: 'Rozha One', 'Hind', serif; font-size: 4rem; line-height: 1.15; text-shadow: 0.04em 0.05em 0 #151412; } .ds-sign-lat { grid-column: 1; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 2rem; line-height: 0.92; text-transform: uppercase; color: #f3b70e; } .ds-trade { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 6rem; filter: drop-shadow(3px 3px 0 rgb(21 20 18 / 0.85)); }"
+    },
+    {
+      "name": "Overhead Cables",
+      "kind": "custom",
+      "refersTo": "overhead-cables",
+      "description": "SVG bundle as long as the street: one taut main cable plus sagging wires, non-scaling strokes.",
+      "html": "<svg class=\"ds-rail\" viewBox=\"0 0 1200 70\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"ds-cable ds-main\" d=\"M0 6H1200\"/><path class=\"ds-cable\" d=\"M0 12Q150 52 300 14T600 16T900 12T1200 18\"/><path class=\"ds-cable ds-thin\" d=\"M0 18Q110 64 230 20T470 24T720 18T980 26T1200 20\"/><path class=\"ds-cable ds-thin\" d=\"M0 9Q200 40 400 10T800 12T1200 9\"/><path class=\"ds-cable\" d=\"M0 22Q90 46 180 24T380 28T560 22T760 30T960 24T1200 28\"/></svg>",
+      "css": ".ds-rail { display: block; width: 100%; height: 70px; background: #eceae3; overflow: visible; } .ds-cable { fill: none; stroke: #151412; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; } .ds-main { stroke-width: 7; } .ds-thin { stroke-width: 1.5; stroke: #3a3833; }"
+    },
+    {
+      "name": "Letter Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field on the tin letter board: ink border, ultramarine focus with yellow ring, red on error.",
+      "html": "<div class=\"ds-letter\"><label class=\"ds-label\" for=\"ds-name\">Your name</label><input class=\"ds-input\" id=\"ds-name\" placeholder=\"Name\"></div>",
+      "css": ".ds-letter { display: flex; flex-direction: column; gap: 0.35rem; padding: 2rem; background: #eceae3; color: #151412; border-radius: 10px; box-shadow: inset 0 0 0 5px #eceae3, inset 0 0 0 8px #c2241a, 0 22px 34px -18px rgb(21 20 18 / 0.55), 0 4px 8px -4px rgb(21 20 18 / 0.3); } .ds-label { font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; } .ds-input { min-height: 48px; padding: 0.7rem 0.85rem 0.55rem; border: 2px solid #151412; border-radius: 4px; background: #fbfaf7; color: #151412; font: 400 1rem/1.45 'Hind', system-ui, sans-serif; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-input:hover { border-color: #3a3833; } .ds-input:focus-visible { outline: none; border-color: #1e3a9e; box-shadow: 0 0 0 3px #f3b70e; } .ds-input[aria-invalid='true'] { border-color: #c2241a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signboard Street",
+    "overview": "The site is a Kathmandu street of hand-painted enamel signboards. Every section is one flat colour field, every major heading is a lettered sign that pairs Devanagari with condensed Latin, and every project is a shop hanging off a shared overhead cable. Enamel is flat: no gradients anywhere, no glass, no blur used as a surface. Depth comes from two physical facts only: painted lettering casts a hard painted shadow, and tin boards hang a little off the wall.\n\nSigns are objects, not cards. They hang on wires from a cable or a nail, swing on damped springs when the street moves past them, and carry painted keylines (concentric inset rings) around their edge, the way a sign painter outlines a board. Size is billing: the featured project's sign is physically the largest on the street, and the hero board is the largest lettering on the site.\n\nThe world refuses the dark-hero-plus-card-grid developer template and AI-generated aesthetics (purple/blue gradients, glassmorphism, neon on black, centred hero over icon cards).",
+    "keyCharacteristics": [
+      "Flat enamel colour fields; one field owns each section.",
+      "Latin and Devanagari paired on every major sign, at equal weight.",
+      "Painted keylines made of stacked inset rings, never a hairline border.",
+      "Offset zero-blur painted shadow on lettering and painted trade emblems only.",
+      "Soft hang shadow on every board, card, button and panel.",
+      "Hanging objects on damped springs, driven by scroll velocity and pointer.",
+      "Numbered house-number plates as navigation (०१ to ०४)."
+    ],
+    "rules": [
+      { "name": "The One Field Rule", "body": "Each section is one flat enamel field (hero red, About green, Work tin, Tools yellow, Write blue, footer ink). No gradients, no tints, no two fields blended.", "section": "colors" },
+      { "name": "The Legible Enamel Rule", "body": "The red and green are deliberately deeper than the direction contract's values, and no later pass may restore the originals. Signal red went from #D42A1F to #C2241A: tin on red rises from 4.20:1 to 4.90:1, and chrome yellow on red from 2.79:1 to 3.25:1. Leaf green went from #2E8540 to #20702F: tin on green rises from 3.84:1 to 5.10:1, and chrome yellow on green is 3.39:1. Yellow on red or green passes only as large lettering, so it is used there only for display and headline lettering, bold labels of 20px or more, keylines and painted emblems.", "section": "colors" },
+      { "name": "The No Small Yellow Rule", "body": "Small yellow text never sits on red or green. On a red tag the Devanagari is tin, not yellow; small text on red and green is always tin. Small yellow text is allowed on ultramarine (5.38:1) and sign ink (10.16:1).", "section": "colors" },
+      { "name": "The Two Scripts Rule", "body": "Every major sign (hero, section titles, shop signs, tags, dialog titles, the rate list, the stamp) pairs Devanagari with Latin. Devanagari is never a decorative subtitle; it is set at least as large as the Latin.", "section": "typography" },
+      { "name": "The Size Is Billing Rule", "body": "The hero name (up to 14.5rem) and the featured shop sign (up to 7.5rem) go above the 6rem display cap on purpose, under the direction contract's \"size is billing\" raise. Only the hero and the featured sign may do this; every other sign stays within its step.", "section": "typography" },
+      { "name": "The Painted Shadow Scope Rule", "body": "The offset zero-blur painted shadow applies to lettering and to painted trade emblems (the SVG pictures on shop signs) only, as on real hand-painted signboards. Boxes, cards, buttons and panels never take it; they use the soft hang shadow.", "section": "elevation" },
+      { "name": "The Keyline Rule", "body": "Board edges are drawn with stacked inset rings (board colour, then a 2 to 3px paint ring), never a CSS border hairline. Buttons and plates carry a 2px inset ring; signs 3 to 8px; the hero board three rings (yellow, red, tin).", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** paint each section as one flat enamel field and letter in the other paints on top of it.",
+      "**Do** pair Devanagari with Latin on every major sign, Devanagari on top and at least as large.",
+      "**Do** draw board edges with stacked inset keylines and give every physical object the hang shadow.",
+      "**Do** put the offset zero-blur painted shadow on lettering and painted trade emblems only.",
+      "**Do** keep signal red at #C2241A and leaf green at #20702F; tin is the small-text colour on both.",
+      "**Do** let size follow billing: the featured project's sign is the largest on the street.",
+      "**Do** hang new objects from wires or nails and let them swing on the shared spring, with a reduced-motion fallback."
+    ],
+    "donts": [
+      "**Don't** restore the contract's #D42A1F red or #2E8540 green; they fail contrast for tin text.",
+      "**Don't** set small yellow text on red or green; yellow there is large lettering only.",
+      "**Don't** give boxes, cards, buttons or panels the hard offset painted shadow; they take the soft hang shadow.",
+      "**Don't** use gradients, glassmorphism, neon on black, or a dark hero over a card grid.",
+      "**Don't** lay projects out as a uniform grid of equal cards; shops hang at uneven drops and billed sizes.",
+      "**Don't** take any display size above 6rem except the hero name and the featured shop sign."
+    ]
+  }
+}

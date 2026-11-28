@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T03:33:34.833Z",
+        "reason": "Claude: static scan reads h1/h2/h3 at 16px; real sizes are on child spans (.hero__dev 15.5vw, .sign-title spans up to 4.75rem), verified in rendered screenshots"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "createdAt": "2026-11-28T03:46:49.260Z",
+        "reason": "Claude: system monospace stack used only for the literal RAG-Lang code sample in .code; code, not a brand face"
+      }
+    ]
+  }
+}
