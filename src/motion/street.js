@@ -17,13 +17,16 @@ export function initStreet({ reduceMotion }) {
       if (rail) rail.style.width = Math.max(track.scrollWidth, window.innerWidth) + "px";
     };
     sizeRail();
-    const tween = gsap.to([track, rail].filter(Boolean), {
-      x: () => -distance(),
-      ease: "none",
+    // the street holds still on the first shop after it locks and on the
+    // last shop before it lets go, so neither end flashes past
+    const hold = () => Math.round(window.innerHeight * 0.4);
+    const movers = [track, rail].filter(Boolean);
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: () => "+=" + distance(),
+        end: () => "+=" + (distance() + hold() * 2),
         pin: true,
         scrub: 0.6,
         invalidateOnRefresh: true,
@@ -32,6 +35,11 @@ export function initStreet({ reduceMotion }) {
         onRefreshInit: sizeRail,
       },
     });
+    // durations are in scroll pixels; the empty tweens are the holds
+    tl.to({}, { duration: () => hold() })
+      .to(movers, { x: () => -distance(), duration: () => Math.max(1, distance()) })
+      .to({}, { duration: () => hold() });
+    const tween = tl;
 
     // keyboard users: focusing a shop scrolls the page so that shop is on screen
     const onFocus = (e) => {
@@ -39,8 +47,8 @@ export function initStreet({ reduceMotion }) {
       const st = tween.scrollTrigger;
       if (!shop || !st || !distance() || !e.target.matches(":focus-visible")) return;
       const want = shop.offsetLeft - window.innerWidth * 0.12;
-      const progress = Math.min(1, Math.max(0, want / distance()));
-      window.scrollTo({ top: st.start + (st.end - st.start) * progress, behavior: "instant" });
+      const along = Math.min(1, Math.max(0, want / distance()));
+      window.scrollTo({ top: st.start + hold() + distance() * along, behavior: "instant" });
     };
     track.addEventListener("focusin", onFocus);
     return () => {
