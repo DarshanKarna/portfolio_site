@@ -51,6 +51,7 @@ src/motion/walker.js    the pixel walker: sprite rows, lines and facts are edita
 src/motion/depth.js     street parallax (rooftops behind, prayer flags in front), hero float
 src/ui/case-dialog.js   case-study dialogs
 src/ui/contact-form.js  validation + Web3Forms send
+src/ui/fit.js           keeps each section to one screen on short desktop screens
 src/styles/             tokens, base, sections
 archive/v1/             the previous version of the site
 ```

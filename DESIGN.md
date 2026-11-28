@@ -250,6 +250,8 @@ Full-bleed colour fields stacked vertically, each padded by the section rhythm (
 
 The Work section is the street. From 900px up it pins and the shop signs travel sideways under scroll; the overhead cable bundle is sized to the full street width and moves with the track. Below 900px the shops stack in one column, each hung from its own short ink bar, and the cables are hidden. Signs hang at deliberately uneven drops (2.25 to 5.5rem) so the street never reads as a grid.
 
+One screen per section: on desktop every field is exactly one viewport tall (the Write field plus the footer share one). Type and spacing scale with viewport height, and `src/ui/fit.js` zooms a section's contents down (never below 0.72) only when they still would not fit, such as a laptop at 150% display scaling.
+
 Breakpoints in use: 400px (tightest plates), 560px (form to one column), 600px (tags to a two-column grid), 640px (hero strip stacks, dialogs to one column), 820px (nav plates become stacked house plates, socials hide), 900px (street pins vs stacks; About and Write to one column), 960px (rate list to one column).
 
 ## Elevation & Depth
@@ -299,7 +301,7 @@ Each project is a shop: a hanging sign in one enamel paint with a wide keyline, 
 An SVG bundle across the top of the street: one taut main cable (7px) plus sagging wires (2.5px and 1.5px soft ink) drawn as quadratic curves with non-scaling strokes. It is as long as the street and travels with it.
 
 ### Shop Shutters (section arrival)
-About, Tools and Write each open like a Kathmandu shop shutter. A corrugated metal panel covers the section with the shop name painted on a small enamel board (Devanagari over Latin, in the section paint), plus an ink-soft bottom bar with two handles. It rolls up (translateY to -101%) scrubbed to scroll between the section top at 92% and 30% of the viewport, and comes back down when you scroll back. The shutter is decorative (aria-hidden) and is never created under reduced motion.
+About, Tools and Write each open like a Kathmandu shop shutter. A corrugated metal panel covers the section with the shop name painted on a small enamel board (Devanagari over Latin, in the section paint), plus an ink-soft bottom bar with two handles. On desktop (900px wide and 560px tall or more) the section arrives with its shutter down, locks full-screen (pinned at the top for 70% of a screen of scrolling) and the shutter rolls up (translateY to -101%) scrubbed to that scroll, exactly like the street; nav plates land with the shutter already up. On phones and short windows it instead rolls up as the section arrives (section top at 92% to 30% of the viewport). It comes back down when you scroll back. The shutter is decorative (aria-hidden) and is never created under reduced motion.
 
 ### Progress Strip and Street Counter
 - **Progress strip:** a 4px chrome-yellow strip along the bottom of the stuck nav rail, scaled to page progress.
