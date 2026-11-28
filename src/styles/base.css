@@ -1,0 +1,175 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  scrollbar-color: var(--red) var(--tin);
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--tin);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  caret-color: var(--red);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[lang="ne"] {
+  font-family: var(--f-dev);
+}
+
+.pre-paint .paint,
+.pre-paint .paint-strip,
+.pre-paint .hero__foot {
+  visibility: hidden;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- buttons: painted plates ---------- */
+.btn {
+  --bg: var(--ink);
+  --fg: var(--tin);
+  --edge: var(--tin);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.55rem 1.3rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--edge);
+  font-family: var(--f-lat);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--red { --bg: var(--red); --fg: var(--tin); --edge: var(--yellow); }
+.btn--blue { --bg: var(--blue); --fg: var(--tin); --edge: var(--tin); }
+.btn--green { --bg: var(--green); --fg: var(--tin); --edge: var(--yellow); }
+.btn--yellow { --bg: var(--yellow); --fg: var(--ink); --edge: var(--ink); }
+.btn--tin { --bg: var(--tin); --fg: var(--ink); --edge: var(--red); }
+.btn--ink { --bg: var(--ink); --fg: var(--yellow); --edge: var(--yellow); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--red:hover { --bg: var(--red-deep); }
+  .btn--blue:hover { --bg: var(--blue-deep); }
+  .btn--green:hover { --bg: var(--green-deep); }
+  .btn--yellow:hover { --bg: #ffc61f; }
+  .btn--tin:hover { --bg: #fff; }
+  .btn--ink:hover { --bg: #000; }
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.link-arrow svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
