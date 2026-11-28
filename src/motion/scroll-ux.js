@@ -3,7 +3,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /* How moving through the page should feel:
    - each shop (section) opens like a Kathmandu shutter rolling up as you
-     arrive, tied to your scroll so it reverses when you go back
+     arrive, tied to your scroll so it reverses when you go back; on desktop
+     the section locks full-screen while its shutter rolls
    - the hero sign eases back as you leave it, so the page hands off instead
      of just sliding away
    - a painted progress strip under the top bar says how far down the
@@ -17,12 +18,17 @@ export function initScrollUX({ reduceMotion }) {
   heroHandoff();
 }
 
+const PINNED = "(min-width: 900px) and (min-height: 560px)";
+const FLOWING = "(max-width: 899px), (max-height: 559px)";
+
 function shutters() {
+  // refreshPriority: pins are measured top to bottom (the street sits between About and Tools)
   const shops = [
-    { sel: "#about", ne: "परिचय", en: "About", tone: "green" },
-    { sel: "#rates", ne: "रेट लिस्ट", en: "Tools", tone: "red" },
-    { sel: "#write", ne: "चिठी", en: "Write to me", tone: "blue" },
+    { sel: "#about", ne: "परिचय", en: "About", tone: "green", prio: 4 },
+    { sel: "#rates", ne: "रेट लिस्ट", en: "Tools", tone: "red", prio: 2 },
+    { sel: "#write", ne: "चिठी", en: "Write to me", tone: "blue", prio: 1 },
   ];
+  const made = [];
   for (const s of shops) {
     const section = document.querySelector(s.sel);
     if (!section) continue;
@@ -32,22 +38,49 @@ function shutters() {
     shutter.setAttribute("aria-hidden", "true");
     shutter.innerHTML = `<span class="shutter__name"><span lang="ne">${s.ne}</span><span>${s.en}</span></span><span class="shutter__bar"><i></i><i></i></span>`;
     section.prepend(shutter);
-
-    gsap.fromTo(
-      shutter,
-      { yPercent: 0 },
-      {
-        yPercent: -101,
-        ease: "power1.in",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 92%",
-          end: "top 30%",
-          scrub: 0.4,
-        },
-      }
-    );
+    made.push({ ...s, section, shutter });
   }
+
+  const mm = gsap.matchMedia();
+  // desktop: the shop arrives with its shutter down, locks full-screen, and
+  // the shutter rolls up as you keep scrolling, like the street
+  mm.add(PINNED, () => {
+    for (const { section, shutter, prio } of made) {
+      gsap.fromTo(
+        shutter,
+        { yPercent: 0 },
+        {
+          yPercent: -101,
+          ease: "power1.inOut",
+          scrollTrigger: {
+            id: "pin-" + section.id,
+            trigger: section,
+            start: "top top",
+            end: "+=70%",
+            pin: true,
+            scrub: 0.4,
+            anticipatePin: 1,
+            refreshPriority: prio,
+          },
+        }
+      );
+    }
+  });
+  // phones and short windows: sections are taller than the screen, so the
+  // shutter simply rolls up as the section arrives
+  mm.add(FLOWING, () => {
+    for (const { section, shutter } of made) {
+      gsap.fromTo(
+        shutter,
+        { yPercent: 0 },
+        {
+          yPercent: -101,
+          ease: "power1.in",
+          scrollTrigger: { trigger: section, start: "top 92%", end: "top 30%", scrub: 0.4 },
+        }
+      );
+    }
+  });
 }
 
 function heroHandoff() {
