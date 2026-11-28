@@ -21,6 +21,7 @@ import { initContactForm } from "./ui/contact-form.js";
 import { initWalker } from "./motion/walker.js";
 import { initScrollUX } from "./motion/scroll-ux.js";
 import { initDepth } from "./motion/depth.js";
+import { initFit } from "./ui/fit.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +41,9 @@ if (!reduceMotion) {
       const target = id === "#top" ? 0 : document.querySelector(id);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.2 });
+      // a shop that locks while its shutter rolls: land with the shutter up
+      const pin = target instanceof HTMLElement ? ScrollTrigger.getById("pin-" + target.id) : null;
+      lenis.scrollTo(pin ? pin.end : target, { duration: 1.2 });
       if (id !== "#top") history.replaceState(null, "", id);
       if (target instanceof HTMLElement) {
         target.setAttribute("tabindex", "-1");
@@ -50,6 +53,8 @@ if (!reduceMotion) {
   });
 }
 
+// size sections to the screen before any pin measures them
+initFit({ onChange: () => ScrollTrigger.refresh() });
 paintHero({ reduceMotion });
 initSigns({ lenis, reduceMotion });
 initStreet({ reduceMotion });
@@ -120,5 +125,6 @@ fetch("/cv.pdf", { method: "HEAD" })
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
+ScrollTrigger.sort();
 window.addEventListener("load", () => ScrollTrigger.refresh());
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
