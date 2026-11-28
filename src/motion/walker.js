@@ -213,6 +213,8 @@ export function initWalker({ lenis, reduceMotion }) {
   document.querySelectorAll(".tag").forEach((el) => surfaces.push(surface(el, el)));
   const frameEl = document.querySelector(".portrait__frame");
   if (frameEl) surfaces.push(surface(frameEl, frameEl.closest(".hang")));
+  const ledger = document.querySelector(".ledger");
+  if (ledger) surfaces.push(surface(ledger, ledger));
   for (const sel of [".hero__strip", ".ratelist", ".letter"]) {
     const el = document.querySelector(sel);
     if (el) surfaces.push(surface(el, null));
