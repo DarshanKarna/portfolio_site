@@ -10,6 +10,7 @@
     <meta name="theme-color" content="#C2241A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
+      try { if (localStorage.getItem("lang") === "ne") { document.documentElement.lang = "ne"; document.documentElement.classList.add("lang-pending"); setTimeout(function () { document.documentElement.classList.remove("lang-pending"); }, 1500); } } catch (e) {}
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("pre-paint");
         setTimeout(function () { document.documentElement.classList.remove("pre-paint"); }, 2500);
@@ -37,18 +38,19 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="topbar" id="top">
       <a class="mark" href="#top">
-        <span class="mark__dev" lang="ne" aria-hidden="true">द</span><span class="mark__lat">DK</span><span class="sr-only">, Darshan Karna, back to top</span>
+        <span class="mark__dev" lang="ne" aria-hidden="true">द</span><span class="mark__lat">DK</span><span class="sr-only" data-i18n="markSr">, Darshan Karna, back to top</span>
       </a>
       <nav class="plates" aria-label="Sections">
-        <a class="plate" href="#about"><span class="plate__no" lang="ne">०१</span><span>About</span></a>
-        <a class="plate" href="#work"><span class="plate__no" lang="ne">०२</span><span>Work</span></a>
-        <a class="plate" href="#rates"><span class="plate__no" lang="ne">०३</span><span>Tools</span></a>
-        <a class="plate plate--primary" href="#write"><span class="plate__no" lang="ne">०४</span><span class="plate__long">Write to me</span><span class="plate__short" aria-hidden="true">Write</span></a>
+        <a class="plate" href="#about"><span class="plate__no" lang="ne">०१</span><span data-i18n="navAbout">About</span></a>
+        <a class="plate" href="#work"><span class="plate__no" lang="ne">०२</span><span data-i18n="navWork">Work</span></a>
+        <a class="plate" href="#rates"><span class="plate__no" lang="ne">०३</span><span data-i18n="navTools">Tools</span></a>
+        <a class="plate plate--primary" href="#write"><span class="plate__no" lang="ne">०४</span><span class="plate__long" data-i18n="navWrite">Write to me</span><span class="plate__short" aria-hidden="true" data-i18n="navWriteShort">Write</span></a>
       </nav>
+      <button class="lang-toggle" type="button" data-lang-toggle lang="ne" aria-label="नेपालीमा पढ्नुहोस् (Read in Nepali)"><span class="lang__long">नेपाली</span><span class="lang__short" aria-hidden="true">ने</span></button>
       <span class="progress" aria-hidden="true"><i></i></span>
       <ul class="socials" aria-label="Elsewhere">
         <li><a href="https://github.com/DarshanKarna" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
@@ -67,13 +69,13 @@
             <span class="hero__lat paint">Darshan Karna</span>
           </h1>
           <p class="hero__strip paint-strip">
-            <span>B.Tech in Artificial Intelligence</span><span class="dot" aria-hidden="true"></span><span>Kathmandu University</span><span class="dot" aria-hidden="true"></span><span>Year III</span>
+            <span data-i18n="heroDegree">B.Tech in Artificial Intelligence</span><span class="dot" aria-hidden="true"></span><span data-i18n="heroUni">Kathmandu University</span><span class="dot" aria-hidden="true"></span><span data-i18n="heroYear">Year III</span>
           </p>
           <div class="hero__foot">
-            <p class="hero__line">I build things where language, vision and the web meet, and I like taking a model all the way to something a person can click.</p>
+            <p class="hero__line" data-i18n="heroLine">I build things where language, vision and the web meet, and I like taking a model all the way to something a person can click.</p>
             <div class="hero__actions">
-              <a class="btn btn--yellow" href="#work">See the work</a>
-              <a class="btn btn--tin" href="#write">Write to me</a>
+              <a class="btn btn--yellow" href="#work" data-i18n="seeWork">See the work</a>
+              <a class="btn btn--tin" href="#write" data-i18n="writeMe">Write to me</a>
             </div>
           </div>
 
@@ -81,7 +83,7 @@
             <span class="portrait__wire" aria-hidden="true"></span>
             <div class="portrait__frame">
               <span class="portrait__mono" lang="ne" aria-hidden="true">द</span>
-              <img class="portrait__img" src="/photo.jpg" alt="Portrait of Darshan Karna" width="320" height="400" decoding="async" hidden />
+              <img class="portrait__img" src="/photo.jpg" alt="Portrait of Darshan Karna" data-i18n="portraitAlt" data-i18n-attr="alt" width="320" height="400" decoding="async" hidden />
             </div>
           </figure>
         </div>
@@ -91,43 +93,43 @@
       <section class="about field field--green" id="about" aria-labelledby="about-title">
         <div class="about__inner">
           <div class="about__copy">
-            <h2 class="sign-title" id="about-title"><span lang="ne">परिचय</span><span>About</span></h2>
-            <p class="about__lead">I'm Darshan, a third-year AI student at Kathmandu University. What I enjoy most is the moment a model stops being a notebook and becomes something a person can actually use.</p>
-            <p>I keep coming back to language, especially Nepali and the other languages most models treat as an afterthought, and to computer vision that understands what people are doing, not just where they are. Full-stack work is how I get both in front of someone.</p>
+            <h2 class="sign-title bi" id="about-title"><span lang="ne">परिचय</span><span>About</span></h2>
+            <p class="about__lead" data-i18n="aboutLead">I'm Darshan, a third-year AI student at Kathmandu University. What I enjoy most is the moment a model stops being a notebook and becomes something a person can actually use.</p>
+            <p data-i18n="aboutBody">I keep coming back to language, especially Nepali and the other languages most models treat as an afterthought, and to computer vision that understands what people are doing, not just where they are. Full-stack work is how I get both in front of someone.</p>
           </div>
 
           <div class="about__side">
           <aside class="hang ledger" aria-labelledby="ledger-title">
-            <h3 class="ledger__head" id="ledger-title"><span lang="ne">विवरण</span><span>On record</span></h3>
+            <h3 class="ledger__head bi" id="ledger-title"><span lang="ne">विवरण</span><span>On record</span></h3>
             <dl class="ledger__rows">
               <div class="ledger__row">
-                <dt><span lang="ne">अहिले</span><span>Now</span></dt>
-                <dd>B.Tech in Artificial Intelligence, Kathmandu University, Year III</dd>
+                <dt class="bi"><span lang="ne">अहिले</span><span>Now</span></dt>
+                <dd data-i18n="ledgerNow">B.Tech in Artificial Intelligence, Kathmandu University, Year III</dd>
               </div>
               <div class="ledger__row">
-                <dt><span lang="ne">पहिले</span><span>Before</span></dt>
-                <dd>High school (+2), St. Xavier's College</dd>
+                <dt class="bi"><span lang="ne">पहिले</span><span>Before</span></dt>
+                <dd data-i18n="ledgerBefore">High school (+2), St. Xavier's College</dd>
               </div>
               <div class="ledger__row">
-                <dt><span lang="ne">घर</span><span>Home</span></dt>
-                <dd>Kathmandu, Nepal</dd>
+                <dt class="bi"><span lang="ne">घर</span><span>Home</span></dt>
+                <dd data-i18n="ledgerHome">Kathmandu, Nepal</dd>
               </div>
             </dl>
           </aside>
 
-            <h3 class="about__sub"><span lang="ne">झुकाव</span><span>What I lean towards</span></h3>
+            <h3 class="about__sub bi"><span lang="ne">झुकाव</span><span>What I lean towards</span></h3>
             <ul class="leanings">
-              <li>Open, inspectable work over polished claims.</li>
-              <li>Building for Nepal's own languages and people, not only borrowing tools made for elsewhere.</li>
-              <li>Finishing things: a model isn't done until it has an interface.</li>
+              <li data-i18n="lean1">Open, inspectable work over polished claims.</li>
+              <li data-i18n="lean2">Building for Nepal's own languages and people, not only borrowing tools made for elsewhere.</li>
+              <li data-i18n="lean3">Finishing things: a model isn't done until it has an interface.</li>
             </ul>
           </div>
 
           <div class="wire" role="list" aria-label="Interests">
-            <div class="hang tag tag--red" role="listitem"><span class="tag__dev" lang="ne">प्राकृतिक भाषा</span><span class="tag__lat">NLP</span></div>
-            <div class="hang tag tag--yellow" role="listitem"><span class="tag__dev" lang="ne">कम्प्युटर दृष्टि</span><span class="tag__lat">Computer Vision</span></div>
-            <div class="hang tag tag--tin" role="listitem"><span class="tag__dev" lang="ne">मेसिन लर्निङ</span><span class="tag__lat">AI / ML</span></div>
-            <div class="hang tag tag--blue" role="listitem"><span class="tag__dev" lang="ne">पूरा स्ट्याक</span><span class="tag__lat">Full-stack</span></div>
+            <div class="hang tag bi tag--red" role="listitem"><span class="tag__dev" lang="ne">प्राकृतिक भाषा</span><span class="tag__lat">NLP</span></div>
+            <div class="hang tag bi tag--yellow" role="listitem"><span class="tag__dev" lang="ne">कम्प्युटर दृष्टि</span><span class="tag__lat">Computer Vision</span></div>
+            <div class="hang tag bi tag--tin" role="listitem"><span class="tag__dev" lang="ne">मेसिन लर्निङ</span><span class="tag__lat">AI / ML</span></div>
+            <div class="hang tag bi tag--blue" role="listitem"><span class="tag__dev" lang="ne">पूरा स्ट्याक</span><span class="tag__lat">Full-stack</span></div>
           </div>
         </div>
       </section>
@@ -136,9 +138,9 @@
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="work__pin">
           <div class="work__head">
-            <h2 class="sign-title sign-title--ink" id="work-title"><span lang="ne">काम</span><span>Work</span></h2>
+            <h2 class="sign-title sign-title--ink bi" id="work-title"><span lang="ne">काम</span><span>Work</span></h2>
             <p class="street-count" aria-hidden="true"><span class="street-count__k" lang="ne">पसल</span> <span class="street-count__now" lang="ne">०१</span><span class="street-count__of" lang="ne">/०५</span></p>
-            <p class="work__hint">Five projects from <a href="https://github.com/DarshanKarna" target="_blank" rel="noopener">my GitHub</a>. Open a sign to read how it works.</p>
+            <p class="work__hint" data-i18n="workHint">Five projects from <a href="https://github.com/DarshanKarna" target="_blank" rel="noopener">my GitHub</a>. Open a sign to read how it works.</p>
           </div>
 
           <div class="street">
@@ -164,11 +166,11 @@
                   <span class="shopsign__lat">Nepali Legal RAG</span>
                 </div>
                 <div class="shop__front">
-                  <p>A question-answering system for Nepali law that checks every sentence of its own answer against the source, and rewrites what it can't support.</p>
+                  <p data-i18n="shopDafa">A question-answering system for Nepali law that checks every sentence of its own answer against the source, and rewrites what it can't support.</p>
                   <p class="shop__stack">Qwen3 8B · LoRA · bge-m3 · ChromaDB · mDeBERTa NLI · Ollama</p>
                   <div class="shop__actions">
-                    <button class="btn btn--red" type="button" data-case="case-dafa">Read the case</button>
-                    <a class="link-arrow" href="https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING" target="_blank" rel="noopener">Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+                    <button class="btn btn--red" type="button" data-case="case-dafa" data-i18n="readCase">Read the case</button>
+                    <a class="link-arrow" href="https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING" target="_blank" rel="noopener"><span data-i18n="repo">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
                   </div>
                 </div>
               </li>
@@ -189,11 +191,11 @@
                   <span class="shopsign__lat">Student Posture Analysis</span>
                 </div>
                 <div class="shop__front">
-                  <p>Detects, tracks and classifies every student in classroom CCTV footage into eight postures, from hand raising to sleeping.</p>
+                  <p data-i18n="shopPosture">Detects, tracks and classifies every student in classroom CCTV footage into eight postures, from hand raising to sleeping.</p>
                   <p class="shop__stack">YOLOv8 · BoT-SORT · FastAPI · React · TypeScript</p>
                   <div class="shop__actions">
-                    <button class="btn btn--blue" type="button" data-case="case-posture">Read the case</button>
-                    <a class="link-arrow" href="https://github.com/DarshanKarna/student_postrue_analysis" target="_blank" rel="noopener">Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+                    <button class="btn btn--blue" type="button" data-case="case-posture" data-i18n="readCase">Read the case</button>
+                    <a class="link-arrow" href="https://github.com/DarshanKarna/student_postrue_analysis" target="_blank" rel="noopener"><span data-i18n="repo">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
                   </div>
                 </div>
               </li>
@@ -213,11 +215,11 @@
                   <span class="shopsign__lat">RAG-Lang</span>
                 </div>
                 <div class="shop__front">
-                  <p>A small declarative language for RAG pipelines. Four English-like lines replace the Python boilerplate.</p>
+                  <p data-i18n="shopRaglang">A small declarative language for RAG pipelines. Four English-like lines replace the Python boilerplate.</p>
                   <p class="shop__stack">Lark (LALR(1)) · Python · PyMuPDF · LangChain</p>
                   <div class="shop__actions">
-                    <button class="btn btn--ink" type="button" data-case="case-raglang">Read the case</button>
-                    <a class="link-arrow" href="https://github.com/DarshanKarna/RAG-Lang" target="_blank" rel="noopener">Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+                    <button class="btn btn--ink" type="button" data-case="case-raglang" data-i18n="readCase">Read the case</button>
+                    <a class="link-arrow" href="https://github.com/DarshanKarna/RAG-Lang" target="_blank" rel="noopener"><span data-i18n="repo">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
                   </div>
                 </div>
               </li>
@@ -231,11 +233,11 @@
                   <span class="shopsign__lat">ASCII Darshan</span>
                 </div>
                 <div class="shop__front">
-                  <p>Turns a live webcam feed into ASCII art at 60 FPS, traces edges with a Sobel filter, and asks Gemini to describe the frame out loud.</p>
+                  <p data-i18n="shopAscii">Turns a live webcam feed into ASCII art at 60 FPS, traces edges with a Sobel filter, and asks Gemini to describe the frame out loud.</p>
                   <p class="shop__stack">React · TypeScript · Canvas · Web Audio · Gemini 2.5 Flash</p>
                   <div class="shop__actions">
-                    <button class="btn btn--ink" type="button" data-case="case-ascii">Read the case</button>
-                    <a class="link-arrow" href="https://github.com/DarshanKarna/Ascii_Darshan_yourself" target="_blank" rel="noopener">Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+                    <button class="btn btn--ink" type="button" data-case="case-ascii" data-i18n="readCase">Read the case</button>
+                    <a class="link-arrow" href="https://github.com/DarshanKarna/Ascii_Darshan_yourself" target="_blank" rel="noopener"><span data-i18n="repo">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
                   </div>
                 </div>
               </li>
@@ -254,11 +256,11 @@
                   <span class="shopsign__lat">Nepal Cricket Predictor</span>
                 </div>
                 <div class="shop__front">
-                  <p>Win probabilities for Nepal's international matches from a Random Forest trained on historical T20I data.</p>
+                  <p data-i18n="shopCricket">Win probabilities for Nepal's international matches from a Random Forest trained on historical T20I data.</p>
                   <p class="shop__stack">scikit-learn · FastAPI · React · Tailwind</p>
                   <div class="shop__actions">
-                    <button class="btn btn--green" type="button" data-case="case-cricket">Read the case</button>
-                    <a class="link-arrow" href="https://github.com/DarshanKarna/nepal-cricket-predictor" target="_blank" rel="noopener">Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+                    <button class="btn btn--green" type="button" data-case="case-cricket" data-i18n="readCase">Read the case</button>
+                    <a class="link-arrow" href="https://github.com/DarshanKarna/nepal-cricket-predictor" target="_blank" rel="noopener"><span data-i18n="repo">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
                   </div>
                 </div>
               </li>
@@ -270,40 +272,40 @@
       <!-- RATE LIST -->
       <section class="rates field field--yellow" id="rates" aria-labelledby="rates-title">
         <div class="ratelist">
-          <h2 class="ratelist__head" id="rates-title"><span lang="ne">रेट लिस्ट</span><span>Tools I work with</span></h2>
+          <h2 class="ratelist__head bi" id="rates-title"><span lang="ne">रेट लिस्ट</span><span>Tools I work with</span></h2>
           <div class="ratelist__cols">
             <div class="ratelist__group">
-              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M4 6h32v20H17l-8 8v-8H4z"/><rect class="b" x="10" y="12" width="20" height="3" rx="1.5"/><rect class="b" x="10" y="18" width="13" height="3" rx="1.5"/></svg><span>Language models</span></h3>
+              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M4 6h32v20H17l-8 8v-8H4z"/><rect class="b" x="10" y="12" width="20" height="3" rx="1.5"/><rect class="b" x="10" y="18" width="13" height="3" rx="1.5"/></svg><span data-i18n="groupLang">Language models</span></h3>
               <ul>
-                <li><span>Qwen3 + LoRA fine-tuning</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
-                <li><span>Retrieval: bge-m3, ChromaDB</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
-                <li><span>NLI checking: mDeBERTa</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
+                <li><span data-i18n="rateLora">Qwen3 + LoRA fine-tuning</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
+                <li><span data-i18n="rateRetrieval">Retrieval: bge-m3, ChromaDB</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
+                <li><span data-i18n="rateNli">NLI checking: mDeBERTa</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
                 <li><span>LangChain</span><i aria-hidden="true"></i><em><button class="chip chip--yellow" type="button" data-case="case-raglang" aria-label="Open the RAG-Lang case study">RAG-Lang</button></em></li>
                 <li><span>Ollama, Gemini API</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button><button class="chip chip--ink" type="button" data-case="case-ascii" aria-label="Open the ASCII Darshan case study">ASCII</button></em></li>
               </ul>
             </div>
             <div class="ratelist__group">
-              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M2 20C8 10 14 7 20 7s12 3 18 13c-6 10-12 13-18 13S8 30 2 20z"/><circle class="b" cx="20" cy="20" r="8"/><circle class="a" cx="20" cy="20" r="3.5"/></svg><span>Vision &amp; ML</span></h3>
+              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M2 20C8 10 14 7 20 7s12 3 18 13c-6 10-12 13-18 13S8 30 2 20z"/><circle class="b" cx="20" cy="20" r="8"/><circle class="a" cx="20" cy="20" r="3.5"/></svg><span data-i18n="groupVision">Vision &amp; ML</span></h3>
               <ul>
-                <li><span>YOLOv8 + BoT-SORT</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study">Posture</button></em></li>
-                <li><span>Sobel edges on Canvas</span><i aria-hidden="true"></i><em><button class="chip chip--ink" type="button" data-case="case-ascii" aria-label="Open the ASCII Darshan case study">ASCII</button></em></li>
-                <li><span>scikit-learn</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study">Cricket</button></em></li>
-                <li><span>Pandas, NumPy</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study">Cricket</button><span class="chip chip--plain">Data Mining</span></em></li>
+                <li><span>YOLOv8 + BoT-SORT</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study" data-i18n="chipPosture">Posture</button></em></li>
+                <li><span data-i18n="rateSobel">Sobel edges on Canvas</span><i aria-hidden="true"></i><em><button class="chip chip--ink" type="button" data-case="case-ascii" aria-label="Open the ASCII Darshan case study">ASCII</button></em></li>
+                <li><span>scikit-learn</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study" data-i18n="chipCricket">Cricket</button></em></li>
+                <li><span>Pandas, NumPy</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study" data-i18n="chipCricket">Cricket</button><span class="chip chip--plain" data-i18n="chipMining">Data Mining</span></em></li>
                 <li><span>EasyOCR, Tesseract</span><i aria-hidden="true"></i><em><button class="chip chip--red" type="button" data-case="case-dafa" aria-label="Open the दफा AI case study"><span lang="ne">दफा</span> AI</button></em></li>
               </ul>
             </div>
             <div class="ratelist__group">
-              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><rect class="a" x="4" y="24" width="15" height="11" rx="1.5"/><rect class="b" x="21" y="24" width="15" height="11" rx="1.5"/><rect class="b" x="12" y="11" width="16" height="11" rx="1.5"/><rect class="a" x="16" y="3" width="8" height="6" rx="1.5"/></svg><span>Building</span></h3>
+              <h3><svg class="ratelist__icon" viewBox="0 0 40 40" aria-hidden="true"><rect class="a" x="4" y="24" width="15" height="11" rx="1.5"/><rect class="b" x="21" y="24" width="15" height="11" rx="1.5"/><rect class="b" x="12" y="11" width="16" height="11" rx="1.5"/><rect class="a" x="16" y="3" width="8" height="6" rx="1.5"/></svg><span data-i18n="groupBuild">Building</span></h3>
               <ul>
-                <li><span>Python</span><i aria-hidden="true"></i><em><span class="chip chip--plain">everywhere</span></em></li>
-                <li><span>FastAPI</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study">Posture</button><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study">Cricket</button></em></li>
-                <li><span>React, TypeScript, Vite</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study">Posture</button><button class="chip chip--ink" type="button" data-case="case-ascii" aria-label="Open the ASCII Darshan case study">ASCII</button></em></li>
-                <li><span>Tailwind, Framer Motion</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study">Cricket</button></em></li>
-                <li><span>Lark parsers</span><i aria-hidden="true"></i><em><button class="chip chip--yellow" type="button" data-case="case-raglang" aria-label="Open the RAG-Lang case study">RAG-Lang</button></em></li>
+                <li><span>Python</span><i aria-hidden="true"></i><em><span class="chip chip--plain" data-i18n="chipEverywhere">everywhere</span></em></li>
+                <li><span>FastAPI</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study" data-i18n="chipPosture">Posture</button><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study" data-i18n="chipCricket">Cricket</button></em></li>
+                <li><span>React, TypeScript, Vite</span><i aria-hidden="true"></i><em><button class="chip chip--blue" type="button" data-case="case-posture" aria-label="Open the Student Posture Analysis case study" data-i18n="chipPosture">Posture</button><button class="chip chip--ink" type="button" data-case="case-ascii" aria-label="Open the ASCII Darshan case study">ASCII</button></em></li>
+                <li><span>Tailwind, Framer Motion</span><i aria-hidden="true"></i><em><button class="chip chip--green" type="button" data-case="case-cricket" aria-label="Open the Nepal Cricket Predictor case study" data-i18n="chipCricket">Cricket</button></em></li>
+                <li><span data-i18n="rateLark">Lark parsers</span><i aria-hidden="true"></i><em><button class="chip chip--yellow" type="button" data-case="case-raglang" aria-label="Open the RAG-Lang case study">RAG-Lang</button></em></li>
               </ul>
             </div>
           </div>
-          <p class="ratelist__foot"><span lang="ne">मूल्य परिवर्तन हुन सक्छ</span><span>Prices may change: the stack grows as I learn. Tap a shop name to open its case.</span></p>
+          <p class="ratelist__foot"><span lang="ne" class="ne-only">मूल्य परिवर्तन हुन सक्छ</span><span data-i18n="ratesFoot">Prices may change: the stack grows as I learn. Tap a shop name to open its case.</span></p>
         </div>
       </section>
 
@@ -311,13 +313,13 @@
       <section class="write field field--blue" id="write" aria-labelledby="write-title">
         <div class="write__inner">
           <div class="write__side">
-            <h2 class="sign-title sign-title--yellow" id="write-title"><span lang="ne">चिठी लेख्नुहोस्</span><span>Write to me</span></h2>
-            <p>Internships, research, a project you'd like a hand with, or just a question about something here. It lands straight in my inbox.</p>
+            <h2 class="sign-title sign-title--yellow bi" id="write-title"><span lang="ne">चिठी लेख्नुहोस्</span><span>Write to me</span></h2>
+            <p data-i18n="writeBody">Internships, research, a project you'd like a hand with, or just a question about something here. It lands straight in my inbox.</p>
             <ul class="direct">
               <li>
-                <span class="direct__k">Email</span>
+                <span class="direct__k" data-i18n="email">Email</span>
                 <a href="mailto:darshankarna30@gmail.com">darshankarna30@gmail.com</a>
-                <button class="copy" type="button" data-copy="darshankarna30@gmail.com"><span class="copy__label">Copy</span></button>
+                <button class="copy" type="button" data-copy="darshankarna30@gmail.com"><span class="copy__label" data-i18n="copy">Copy</span></button>
               </li>
               <li><span class="direct__k">GitHub</span><a href="https://github.com/DarshanKarna" target="_blank" rel="noopener">DarshanKarna</a></li>
               <li><span class="direct__k">LinkedIn</span><a href="https://www.linkedin.com/in/darshan-karna-76500a375/" target="_blank" rel="noopener">darshan-karna</a></li>
@@ -328,41 +330,41 @@
           <form class="letter" id="contact-form" novalidate>
             <div class="letter__row">
               <div class="field-group">
-                <label for="f-name">Your name</label>
+                <label for="f-name" data-i18n="fName">Your name</label>
                 <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name" />
                 <p class="err" id="e-name" aria-live="polite"></p>
               </div>
               <div class="field-group">
-                <label for="f-email">Your email</label>
+                <label for="f-email" data-i18n="fEmail">Your email</label>
                 <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-email" />
                 <p class="err" id="e-email" aria-live="polite"></p>
               </div>
             </div>
             <div class="field-group">
-              <label for="f-subject">Subject <span class="opt">(optional)</span></label>
+              <label for="f-subject" data-i18n="fSubject">Subject <span class="opt">(optional)</span></label>
               <input id="f-subject" name="subject" type="text" maxlength="120" />
             </div>
             <div class="field-group">
-              <label for="f-message">Message</label>
+              <label for="f-message" data-i18n="fMessage">Message</label>
               <textarea id="f-message" name="message" rows="6" required maxlength="4000" aria-describedby="e-message"></textarea>
               <p class="err" id="e-message" aria-live="polite"></p>
             </div>
             <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="letter__foot">
-              <button class="btn btn--red btn--send" type="submit"><span class="btn__label">Send letter</span></button>
+              <button class="btn btn--red btn--send" type="submit"><span class="btn__label" data-i18n="send">Send letter</span></button>
               <p class="status" role="status" aria-live="polite"></p>
             </div>
-            <div class="stamp" aria-hidden="true"><span lang="ne">पठाइयो</span><span>Sent</span></div>
+            <div class="stamp bi" aria-hidden="true"><span lang="ne">पठाइयो</span><span>Sent</span></div>
           </form>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>Lettered and built by Darshan Karna, Kathmandu · <span id="year">2026</span></p>
+      <p><span data-i18n="footer">Lettered and built by Darshan Karna, Kathmandu ·</span> <span id="year">2026</span></p>
       <div class="footer__end">
         <button class="walker-toggle" type="button" data-walker-toggle>Hide the walker</button>
-        <a class="plate plate--small" href="#top"><span>Back to top</span></a>
+        <a class="plate plate--small" href="#top"><span data-i18n="backTop">Back to top</span></a>
       </div>
     </footer>
 
@@ -370,25 +372,25 @@
     <dialog class="case case--red" id="case-dafa" aria-labelledby="case-dafa-t">
       <div class="case__body">
         <button class="case__close" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-        <h2 class="case__title" id="case-dafa-t"><span lang="ne">दफा AI</span><span>Nepali Legal RAG with self-correction</span></h2>
-        <p class="case__lede">Generic RAG pipelines hallucinate on dense legal text. दफा AI pairs a model fine-tuned on Nepali law with a critic that checks every sentence of the answer against the retrieved source. Anything the source doesn't support is sent back to be rewritten before you see it.</p>
+        <h2 class="case__title" id="case-dafa-t"><span lang="ne">दफा AI</span><span data-i18n="dafaSub">Nepali Legal RAG with self-correction</span></h2>
+        <p class="case__lede" data-i18n="dafaLede">Generic RAG pipelines hallucinate on dense legal text. दफा AI pairs a model fine-tuned on Nepali law with a critic that checks every sentence of the answer against the retrieved source. Anything the source doesn't support is sent back to be rewritten before you see it.</p>
         <ol class="flow" aria-label="Pipeline">
-          <li>Your question</li>
-          <li>bge-m3 embeddings<br /><small>ChromaDB retrieval</small></li>
+          <li data-i18n="dafaF1">Your question</li>
+          <li data-i18n="dafaF2">bge-m3 embeddings<br /><small>ChromaDB retrieval</small></li>
           <li>Qwen-Legal<br /><small>Qwen3 8B, LoRA r=16</small></li>
-          <li class="flow__loop">mDeBERTa NLI critic<br /><small>unsupported → rewrite</small></li>
-          <li>Answer + exact citations</li>
+          <li class="flow__loop" data-i18n="dafaF4">mDeBERTa NLI critic<br /><small>unsupported → rewrite</small></li>
+          <li data-i18n="dafaF5">Answer + exact citations</li>
         </ol>
         <dl class="facts">
-          <div><dt>Corpus</dt><dd>8,870 examples from 1,073 documents. 85.5% English, 14.5% Nepali, including bilingual Act pairs.</dd></div>
-          <div><dt>Faithfulness</dt><dd>0.62 for baseline Qwen3, 0.68 for self-correcting Qwen-Legal, scored with NLI entailment.</dd></div>
-          <div><dt>Scanned PDFs</dt><dd>EasyOCR with a Tesseract fallback.</dd></div>
-          <div><dt>Context</dt><dd>Fourth-semester AI project, Kathmandu University.</dd></div>
+          <div><dt data-i18n="corpus">Corpus</dt><dd data-i18n="corpusD">8,870 examples from 1,073 documents. 85.5% English, 14.5% Nepali, including bilingual Act pairs.</dd></div>
+          <div><dt data-i18n="faith">Faithfulness</dt><dd data-i18n="faithD">0.62 for baseline Qwen3, 0.68 for self-correcting Qwen-Legal, scored with NLI entailment.</dd></div>
+          <div><dt data-i18n="scans">Scanned PDFs</dt><dd data-i18n="scansD">EasyOCR with a Tesseract fallback.</dd></div>
+          <div><dt data-i18n="context">Context</dt><dd data-i18n="contextD">Fourth-semester AI project, Kathmandu University.</dd></div>
         </dl>
-        <p class="case__note">The web demo runs the same agent loop on Gemini 2.5 Flash with keyword search, because the 8B model needs a GPU. The scores above are from the full local system.</p>
+        <p class="case__note" data-i18n="dafaNote">The web demo runs the same agent loop on Gemini 2.5 Flash with keyword search, because the 8B model needs a GPU. The scores above are from the full local system.</p>
         <div class="case__actions">
-          <a class="btn btn--yellow" href="/dafa/" target="_blank" rel="noopener">Try the web demo</a>
-          <a class="btn btn--red" href="https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING" target="_blank" rel="noopener">Open the repository</a>
+          <a class="btn btn--yellow" href="/dafa/" target="_blank" rel="noopener" data-i18n="tryDemo">Try the web demo</a>
+          <a class="btn btn--red" href="https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING" target="_blank" rel="noopener" data-i18n="openRepo">Open the repository</a>
         </div>
       </div>
     </dialog>
@@ -396,40 +398,40 @@
     <dialog class="case case--blue" id="case-posture" aria-labelledby="case-posture-t">
       <div class="case__body">
         <button class="case__close" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-        <h2 class="case__title" id="case-posture-t"><span lang="ne">आसन विश्लेषण</span><span>Student Posture Analysis</span></h2>
-        <p class="case__lede">Upload classroom footage and get back each student, followed frame to frame, labelled with what they're doing. The results come as bounding-box overlays, sortable tables and summary charts.</p>
+        <h2 class="case__title" id="case-posture-t"><span lang="ne">आसन विश्लेषण</span><span data-i18n="postureSub">Student Posture Analysis</span></h2>
+        <p class="case__lede" data-i18n="postureLede">Upload classroom footage and get back each student, followed frame to frame, labelled with what they're doing. The results come as bounding-box overlays, sortable tables and summary charts.</p>
         <ol class="flow" aria-label="Pipeline">
-          <li>Image or video upload</li>
-          <li>FastAPI backend<br /><small>:8000, SQLite</small></li>
-          <li>Model server<br /><small>YOLOv8 + BoT-SORT</small></li>
-          <li>8 posture classes</li>
-          <li>Overlays, tables, charts</li>
+          <li data-i18n="postureF1">Image or video upload</li>
+          <li data-i18n="postureF2">FastAPI backend<br /><small>:8000, SQLite</small></li>
+          <li data-i18n="postureF3">Model server<br /><small>YOLOv8 + BoT-SORT</small></li>
+          <li data-i18n="postureF4">8 posture classes</li>
+          <li data-i18n="postureF5">Overlays, tables, charts</li>
         </ol>
         <dl class="facts">
-          <div><dt>Classes</dt><dd>Listening, looking at screen, hand raising, sleeping or head down, turning back, standing, writing, reading.</dd></div>
-          <div><dt>Tracking</dt><dd>BoT-SORT keeps one identity per student across frames.</dd></div>
-          <div><dt>Frontend</dt><dd>React, TypeScript and Vite, talking to the backend over REST.</dd></div>
+          <div><dt data-i18n="classes">Classes</dt><dd data-i18n="classesD">Listening, looking at screen, hand raising, sleeping or head down, turning back, standing, writing, reading.</dd></div>
+          <div><dt data-i18n="tracking">Tracking</dt><dd data-i18n="trackingD">BoT-SORT keeps one identity per student across frames.</dd></div>
+          <div><dt data-i18n="frontend">Frontend</dt><dd data-i18n="frontendD">React, TypeScript and Vite, talking to the backend over REST.</dd></div>
         </dl>
-        <a class="btn btn--blue" href="https://github.com/DarshanKarna/student_postrue_analysis" target="_blank" rel="noopener">Open the repository</a>
+        <a class="btn btn--blue" href="https://github.com/DarshanKarna/student_postrue_analysis" target="_blank" rel="noopener" data-i18n="openRepo">Open the repository</a>
       </div>
     </dialog>
 
     <dialog class="case case--yellow" id="case-raglang" aria-labelledby="case-raglang-t">
       <div class="case__body">
         <button class="case__close" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-        <h2 class="case__title" id="case-raglang-t"><span lang="ne">राग</span><span>RAG-Lang, a DSL for RAG pipelines</span></h2>
-        <p class="case__lede">Compiler theory meets generative AI. You describe a whole RAG workflow as a script, and RAG-Lang parses it into an abstract syntax tree and runs each instruction against a real backend.</p>
+        <h2 class="case__title" id="case-raglang-t"><span lang="ne">राग</span><span data-i18n="raglangSub">RAG-Lang, a DSL for RAG pipelines</span></h2>
+        <p class="case__lede" data-i18n="raglangLede">Compiler theory meets generative AI. You describe a whole RAG workflow as a script, and RAG-Lang parses it into an abstract syntax tree and runs each instruction against a real backend.</p>
         <pre class="code" aria-label="Example RAG-Lang script"><code>LOAD  "./my-documents/sample.pdf"
 CHUNK 500 OVERLAP 50
 AGENT "Support_Bot" MODEL "gpt-4o"
 QUERY "Can you summarize the main points?"</code></pre>
         <ol class="flow" aria-label="Pipeline">
-          <li>.rag script</li>
-          <li>Lark parser<br /><small>LALR(1), EBNF grammar</small></li>
-          <li>Transformer<br /><small>tokens → AST</small></li>
-          <li>Engine<br /><small>PyMuPDF · LangChain</small></li>
+          <li data-i18n="raglangF1">.rag script</li>
+          <li data-i18n="raglangF2">Lark parser<br /><small>LALR(1), EBNF grammar</small></li>
+          <li data-i18n="raglangF3">Transformer<br /><small>tokens → AST</small></li>
+          <li data-i18n="raglangF4">Engine<br /><small>PyMuPDF · LangChain</small></li>
         </ol>
-        <a class="btn btn--ink" href="https://github.com/DarshanKarna/RAG-Lang" target="_blank" rel="noopener">Open the repository</a>
+        <a class="btn btn--ink" href="https://github.com/DarshanKarna/RAG-Lang" target="_blank" rel="noopener" data-i18n="openRepo">Open the repository</a>
       </div>
     </dialog>
 
@@ -437,23 +439,23 @@ QUERY "Can you summarize the main points?"</code></pre>
       <div class="case__body">
         <button class="case__close" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
         <h2 class="case__title" id="case-ascii-t"><span lang="ne">अक्षर चित्र</span><span>ASCII Darshan</span></h2>
-        <p class="case__lede">A browser app that turns your webcam, or any image you drop on it, into live ASCII art. A Sobel gradient filter picks out edges and draws them with characters that follow their direction.</p>
+        <p class="case__lede" data-i18n="asciiLede">A browser app that turns your webcam, or any image you drop on it, into live ASCII art. A Sobel gradient filter picks out edges and draws them with characters that follow their direction.</p>
         <ol class="flow" aria-label="Pipeline">
-          <li>Webcam or image</li>
-          <li>Luminance → glyph ramp</li>
-          <li>Sobel edges<br /><small>| - / \ by gradient angle</small></li>
-          <li>Canvas at 60 FPS</li>
-          <li>Gemini 2.5 Flash<br /><small>read aloud via SpeechSynthesis</small></li>
+          <li data-i18n="asciiF1">Webcam or image</li>
+          <li data-i18n="asciiF2">Luminance → glyph ramp</li>
+          <li data-i18n="asciiF3">Sobel edges<br /><small>| - / \ by gradient angle</small></li>
+          <li data-i18n="asciiF4">Canvas at 60 FPS</li>
+          <li data-i18n="asciiF5">Gemini 2.5 Flash<br /><small>read aloud via SpeechSynthesis</small></li>
         </ol>
         <dl class="facts">
-          <div><dt>Controls</dt><dd>Resolution, gain, contrast, palettes (CRT green, amber, grayscale, full colour) and five character sets.</dd></div>
-          <div><dt>Export</dt><dd>PNG snapshots, raw text to the clipboard, or styled HTML.</dd></div>
-          <div><dt>Sound</dt><dd>Drones and bleeps synthesised on the fly with the Web Audio API.</dd></div>
+          <div><dt data-i18n="controls">Controls</dt><dd data-i18n="controlsD">Resolution, gain, contrast, palettes (CRT green, amber, grayscale, full colour) and five character sets.</dd></div>
+          <div><dt data-i18n="exportK">Export</dt><dd data-i18n="exportD">PNG snapshots, raw text to the clipboard, or styled HTML.</dd></div>
+          <div><dt data-i18n="sound">Sound</dt><dd data-i18n="soundD">Drones and bleeps synthesised on the fly with the Web Audio API.</dd></div>
         </dl>
-        <p class="case__note">Uses your camera. The video stays in your browser; only a snapshot you choose to analyse is sent to Gemini.</p>
+        <p class="case__note" data-i18n="asciiNote">Uses your camera. The video stays in your browser; only a snapshot you choose to analyse is sent to Gemini.</p>
         <div class="case__actions">
-          <a class="btn btn--yellow" href="/ascii/" target="_blank" rel="noopener">Try it live</a>
-          <a class="btn btn--tin" href="https://github.com/DarshanKarna/Ascii_Darshan_yourself" target="_blank" rel="noopener">Open the repository</a>
+          <a class="btn btn--yellow" href="/ascii/" target="_blank" rel="noopener" data-i18n="tryLive">Try it live</a>
+          <a class="btn btn--tin" href="https://github.com/DarshanKarna/Ascii_Darshan_yourself" target="_blank" rel="noopener" data-i18n="openRepo">Open the repository</a>
         </div>
       </div>
     </dialog>
@@ -461,17 +463,17 @@ QUERY "Can you summarize the main points?"</code></pre>
     <dialog class="case case--green" id="case-cricket" aria-labelledby="case-cricket-t">
       <div class="case__body">
         <button class="case__close" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-        <h2 class="case__title" id="case-cricket-t"><span lang="ne">क्रिकेट</span><span>Nepal Cricket Match Predictor</span></h2>
-        <p class="case__lede">Enter the match conditions and get an instant win probability for Nepal, from a classifier trained on the national team's history.</p>
+        <h2 class="case__title" id="case-cricket-t"><span lang="ne">क्रिकेट</span><span data-i18n="cricketSub">Nepal Cricket Match Predictor</span></h2>
+        <p class="case__lede" data-i18n="cricketLede">Enter the match conditions and get an instant win probability for Nepal, from a classifier trained on the national team's history.</p>
         <ol class="flow" aria-label="Pipeline">
-          <li>Historical T20I &amp; ODI data</li>
+          <li data-i18n="cricketF1">Historical T20I &amp; ODI data</li>
           <li>Random Forest<br /><small>scikit-learn, Pandas</small></li>
           <li>FastAPI</li>
-          <li>React dashboard<br /><small>Tailwind, Framer Motion</small></li>
+          <li data-i18n="cricketF4">React dashboard<br /><small>Tailwind, Framer Motion</small></li>
         </ol>
         <div class="case__actions">
-          <a class="btn btn--yellow" href="/cricket/" target="_blank" rel="noopener">Try it live</a>
-          <a class="btn btn--green" href="https://github.com/DarshanKarna/nepal-cricket-predictor" target="_blank" rel="noopener">Open the repository</a>
+          <a class="btn btn--yellow" href="/cricket/" target="_blank" rel="noopener" data-i18n="tryLive">Try it live</a>
+          <a class="btn btn--green" href="https://github.com/DarshanKarna/nepal-cricket-predictor" target="_blank" rel="noopener" data-i18n="openRepo">Open the repository</a>
         </div>
       </div>
     </dialog>
