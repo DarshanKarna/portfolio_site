@@ -1,0 +1,15 @@
+# Darshan Karna
+
+> Third-year B.Tech in Artificial Intelligence student at Kathmandu University, working on NLP, computer vision, AI/ML and full-stack development.
+
+## Projects
+- [दफा AI: Nepali Legal RAG with self-correction](https://github.com/DarshanKarna/AGENTIC-RAG-WITH-SELF-CORRECTION-AND-CITATION-HIGHLIGHTING)
+- [Student Posture Analysis (YOLOv8 + BoT-SORT)](https://github.com/DarshanKarna/student_postrue_analysis)
+- [RAG-Lang, a DSL for RAG pipelines](https://github.com/DarshanKarna/RAG-Lang)
+- [ASCII Darshan, live webcam ASCII art](https://github.com/DarshanKarna/Ascii_Darshan_yourself)
+- [Nepal Cricket Match Predictor](https://github.com/DarshanKarna/nepal-cricket-predictor)
+
+## Elsewhere
+- [GitHub](https://github.com/DarshanKarna)
+- [LinkedIn](https://www.linkedin.com/in/darshan-karna-76500a375/)
+- [Instagram](https://www.instagram.com/darshan.karna/)
