@@ -22,6 +22,7 @@ import { initWalker } from "./motion/walker.js";
 import { initScrollUX } from "./motion/scroll-ux.js";
 import { initDepth } from "./motion/depth.js";
 import { initFit } from "./ui/fit.js";
+import { initLang } from "./ui/lang.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,6 +53,9 @@ if (!reduceMotion) {
     });
   });
 }
+
+// words first: the fit and the pins measure the translated text
+initLang();
 
 // size sections to the screen before any pin measures them
 initFit({ onChange: () => ScrollTrigger.refresh() });
