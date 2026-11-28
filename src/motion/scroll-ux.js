@@ -1,0 +1,101 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/* How moving through the page should feel:
+   - each shop (section) opens like a Kathmandu shutter rolling up as you
+     arrive, tied to your scroll so it reverses when you go back
+   - the hero sign eases back as you leave it, so the page hands off instead
+     of just sliding away
+   - a painted progress strip under the top bar says how far down the
+     street you are
+   - the street counts its shops as you walk past them */
+export function initScrollUX({ reduceMotion }) {
+  progressStrip();
+  streetCounter();
+  if (reduceMotion) return;
+  shutters();
+  heroHandoff();
+}
+
+function shutters() {
+  const shops = [
+    { sel: "#about", ne: "परिचय", en: "About", tone: "green" },
+    { sel: "#rates", ne: "रेट लिस्ट", en: "Tools", tone: "red" },
+    { sel: "#write", ne: "चिठी", en: "Write to me", tone: "blue" },
+  ];
+  for (const s of shops) {
+    const section = document.querySelector(s.sel);
+    if (!section) continue;
+    section.classList.add("has-shutter");
+    const shutter = document.createElement("div");
+    shutter.className = `shutter shutter--${s.tone}`;
+    shutter.setAttribute("aria-hidden", "true");
+    shutter.innerHTML = `<span class="shutter__name"><span lang="ne">${s.ne}</span><span>${s.en}</span></span><span class="shutter__bar"><i></i><i></i></span>`;
+    section.prepend(shutter);
+
+    gsap.fromTo(
+      shutter,
+      { yPercent: 0 },
+      {
+        yPercent: -101,
+        ease: "power1.in",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 92%",
+          end: "top 30%",
+          scrub: 0.4,
+        },
+      }
+    );
+  }
+}
+
+function heroHandoff() {
+  const board = document.querySelector(".hero__board");
+  const name = document.querySelector(".hero__name");
+  if (!board) return;
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.3 },
+  });
+  tl.to(board, { scale: 0.94, yPercent: 6, ease: "none" }, 0).to(name, { yPercent: -18, ease: "none" }, 0);
+}
+
+function progressStrip() {
+  const bar = document.querySelector(".progress i");
+  if (!bar) return;
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate: (self) => {
+      bar.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+    },
+  });
+}
+
+function streetCounter() {
+  const out = document.querySelector(".street-count__now");
+  const track = document.querySelector(".street__track");
+  const work = document.querySelector(".work");
+  const shops = document.querySelectorAll(".shop");
+  if (!out || !track || !work || !shops.length) return;
+  const ne = (n) => String(n).padStart(2, "0").replace(/[0-9]/g, (d) => "०१२३४५६७८९"[d]);
+  let current = -1;
+  // how far along the street you have walked, read from the track itself
+  const update = () => {
+    const distance = track.scrollWidth - document.documentElement.clientWidth;
+    if (distance <= 0) return;
+    const x = -gsap.getProperty(track, "x");
+    const p = Math.min(1, Math.max(0, x / distance));
+    const i = Math.round(p * (shops.length - 1));
+    if (i !== current) {
+      current = i;
+      out.textContent = ne(i + 1);
+    }
+  };
+  let on = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) gsap.ticker.add(update);
+    if (!e.isIntersecting && on) gsap.ticker.remove(update);
+    on = e.isIntersecting;
+  }).observe(work);
+}
